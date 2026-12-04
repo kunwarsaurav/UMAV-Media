@@ -3,21 +3,31 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  
-  --color-brand-primary: #8B5CF6; /* Cyber Neon Violet */
-  --color-brand-secondary: #C084FC; /* Light Purple Accent */
-  --color-brand-accent: #06B6D4; /* Neon Cyan */
-  --color-brand-pink: #EC4899; /* Hot Pink */
-  
-  --color-bg-primary: #07050F; /* Deep obsidian space */
-  --color-bg-secondary: #0F0C21; /* Dark control card */
-  --color-bg-tertiary: #191433; /* Hover card element */
+
+  --color-brand-primary: #8B5CF6;
+  /* Cyber Neon Violet */
+  --color-brand-secondary: #C084FC;
+  /* Light Purple Accent */
+  --color-brand-accent: #06B6D4;
+  /* Neon Cyan */
+  --color-brand-pink: #EC4899;
+  /* Hot Pink */
+
+  --color-bg-primary: #07050F;
+  /* Deep obsidian space */
+  --color-bg-secondary: #0F0C21;
+  /* Dark control card */
+  --color-bg-tertiary: #191433;
+  /* Hover card element */
   --color-bg-glow: rgba(139, 92, 246, 0.04);
-  
-  --color-text-primary: #F8FAFC; /* Slate 50 */
-  --color-text-secondary: #CBD5E1; /* Slate 300 */
-  --color-text-muted: #64748B; /* Slate 500 */
-  
+
+  --color-text-primary: #F8FAFC;
+  /* Slate 50 */
+  --color-text-secondary: #CBD5E1;
+  /* Slate 300 */
+  --color-text-muted: #64748B;
+  /* Slate 500 */
+
   --color-border-subtle: rgba(139, 92, 246, 0.12);
   --color-border-strong: rgba(139, 92, 246, 0.28);
   --color-border-cyan: rgba(6, 182, 212, 0.2);
@@ -31,8 +41,13 @@
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -44,13 +59,16 @@
     width: 6px;
     height: 6px;
   }
+
   ::-webkit-scrollbar-track {
     background: #07050F;
   }
+
   ::-webkit-scrollbar-thumb {
     background: rgba(139, 92, 246, 0.25);
     border-radius: 9999px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(139, 92, 246, 0.5);
   }
@@ -60,7 +78,7 @@
   .text-balance {
     text-wrap: balance;
   }
-  
+
   .glow-card {
     position: relative;
     overflow: hidden;
@@ -69,7 +87,7 @@
     border: 1px solid rgba(139, 92, 246, 0.15);
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  
+
   .glow-card::before {
     content: '';
     position: absolute;
@@ -116,7 +134,7 @@
     box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.15);
     transform: translateY(-2px);
   }
-  
+
   .text-glow {
     text-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
   }
@@ -128,7 +146,7 @@
   /* Cyber Grid Dot Pattern */
   .bg-grid-pattern {
     background-size: 40px 40px;
-    background-image: 
+    background-image:
       linear-gradient(to right, rgba(139, 92, 246, 0.03) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
   }

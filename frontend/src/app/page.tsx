@@ -15,7 +15,8 @@ import {
   Video, 
   TrendingUp, 
   Award,
-  HelpCircle
+  HelpCircle,
+  Mail
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -27,6 +28,8 @@ import { VideoCard } from "@/components/VideoCard";
 export default function Home() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   
   // Interactive Distribution Estimator State
   const [calcHours, setCalcHours] = useState(10);
@@ -37,9 +40,43 @@ export default function Home() {
     setActiveFaq(activeFaq === index ? null : index);
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    setFormError(null);
+    setIsSubmitting(true);
+
+    const formData = new FormData(e.currentTarget);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          company: formData.get("company"),
+          audience: formData.get("audience"),
+          budget: formData.get("budget"),
+          message: formData.get("message"),
+          contentType: calcType,
+          monthlyHours: calcHours,
+          platforms: selectedPlatforms,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setFormError(data.error || "Failed to send message. Please try again.");
+        return;
+      }
+
+      setFormSubmitted(true);
+    } catch {
+      setFormError("Network error. Please try again or email info@umavmedia.com.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const togglePlatform = (plat: string) => {
@@ -793,6 +830,7 @@ export default function Home() {
                         <input 
                           type="text" 
                           id="landing-name" 
+                          name="name"
                           required
                           placeholder="Your Name"
                           className="bg-bg-primary border border-brand-primary/20 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3.5 text-text-primary outline-none transition-all placeholder:text-text-muted shadow-sm text-sm"
@@ -803,6 +841,7 @@ export default function Home() {
                         <input 
                           type="email" 
                           id="landing-email" 
+                          name="email"
                           required
                           placeholder="you@email.com"
                           className="bg-bg-primary border border-brand-primary/20 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3.5 text-text-primary outline-none transition-all placeholder:text-text-muted shadow-sm text-sm"
@@ -816,6 +855,7 @@ export default function Home() {
                         <input 
                           type="text" 
                           id="landing-company" 
+                          name="company"
                           placeholder="Company name / channel link"
                           className="bg-bg-primary border border-brand-primary/20 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3.5 text-text-primary outline-none transition-all placeholder:text-text-muted shadow-sm text-sm"
                         />
@@ -824,6 +864,7 @@ export default function Home() {
                         <label htmlFor="landing-audience" className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Audience Size</label>
                         <select 
                           id="landing-audience"
+                          name="audience"
                           className="bg-bg-primary border border-brand-primary/20 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3.5 text-text-primary outline-none transition-all shadow-sm text-sm"
                         >
                           <option className="bg-bg-primary text-text-primary">Under 50K followers</option>
@@ -838,6 +879,7 @@ export default function Home() {
                       <label htmlFor="landing-budget" className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Estimated Monthly Budget</label>
                       <select 
                         id="landing-budget"
+                        name="budget"
                         className="bg-bg-primary border border-brand-primary/20 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3.5 text-text-primary outline-none transition-all shadow-sm text-sm"
                       >
                         <option className="bg-bg-primary text-text-primary">$1,500 - $3,000 / mo</option>
@@ -851,19 +893,39 @@ export default function Home() {
                       <label htmlFor="landing-message" className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Growth Focus</label>
                       <textarea 
                         id="landing-message" 
+                        name="message"
                         rows={3}
                         placeholder="Tell us about your content formats, targets, and channels..."
                         className="bg-bg-primary border border-brand-primary/20 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent rounded-xl px-4 py-3.5 text-text-primary outline-none transition-all resize-none placeholder:text-text-muted shadow-sm text-sm"
                       ></textarea>
                     </div>
 
+                    {formError && (
+                      <p className="text-sm text-red-400 font-medium" role="alert">
+                        {formError}
+                      </p>
+                    )}
+
                     <button 
                       type="submit"
-                      className="mt-4 bg-gradient-to-r from-brand-accent to-brand-primary text-white font-bold rounded-xl shadow-lg h-14 flex items-center justify-center gap-2 group cursor-pointer text-xs tracking-widest uppercase hover:shadow-[0_0_25px_rgba(139,92,246,0.35)] transition-all duration-300"
+                      disabled={isSubmitting}
+                      className="mt-4 bg-gradient-to-r from-brand-accent to-brand-primary text-white font-bold rounded-xl shadow-lg h-14 flex items-center justify-center gap-2 group cursor-pointer text-xs tracking-widest uppercase hover:shadow-[0_0_25px_rgba(139,92,246,0.35)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      REQUEST DISTRIBUTION PLAN
+                      {isSubmitting ? "SENDING REQUEST..." : "REQUEST DISTRIBUTION PLAN"}
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </button>
+
+                    <div className="pt-4 border-t border-brand-primary/10 flex flex-col gap-2">
+                      <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-2">
+                        <Mail className="w-3.5 h-3.5 text-brand-accent" />
+                        Direct Email
+                      </span>
+                      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                        <a href="mailto:info@umavmedia.com" className="text-brand-accent hover:underline font-semibold">
+                          info@umavmedia.com
+                        </a>
+                      </div>
+                    </div>
                   </motion.form>
                 )}
               </div>
