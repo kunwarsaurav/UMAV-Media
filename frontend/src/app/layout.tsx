@@ -1,31 +1,36 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: ["500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-inter",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "UMAV Media | Short-Form Content Distribution",
+  title: {
+    default: "UMAV Media | Software Consulting, Security & Media Distribution",
+    template: "%s | UMAV Media",
+  },
   description:
-    "UMAV Media turns long-form content into short-form media and distributes it through a network built for scale.",
+    "UMAV Media is a hands-on technology and media company offering software consulting, dedicated engineering teams, end-to-end project delivery, security checks, and short-form content distribution.",
   metadataBase: new URL("https://umavmedia.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "UMAV Media | Short-Form Content Distribution",
+    title: "UMAV Media | Software Consulting, Security & Media Distribution",
     description:
-      "UMAV Media turns long-form content into short-form media and distributes it through a network built for scale.",
+      "Software consulting, engineering delivery, security checks, and short-form content distribution from one focused team.",
     url: "https://umavmedia.com",
     siteName: "UMAV Media",
     locale: "en_US",
@@ -43,11 +48,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${spaceGrotesk.variable} ${inter.variable} font-sans bg-bg-primary text-text-primary antialiased min-h-screen flex flex-col selection:bg-brand-primary/20 selection:text-text-primary relative`}
-      >
-        <div className="relative z-10 flex flex-col flex-1">{children}</div>
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${inter.variable}`}
+    >
+      <body className="min-h-screen flex flex-col bg-paper text-ink antialiased selection:bg-tint-strong selection:text-ink">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        >
+          Skip to content
+        </a>
+        {children}
       </body>
     </html>
   );

@@ -1,140 +1,81 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  
-  --color-brand-primary: #8B5CF6; /* Cyber Neon Violet */
-  --color-brand-secondary: #C084FC; /* Light Purple Accent */
-  --color-brand-accent: #06B6D4; /* Neon Cyan */
-  --color-brand-pink: #EC4899; /* Hot Pink */
-  
-  --color-bg-primary: #07050F; /* Deep obsidian space */
-  --color-bg-secondary: #0F0C21; /* Dark control card */
-  --color-bg-tertiary: #191433; /* Hover card element */
-  --color-bg-glow: rgba(139, 92, 246, 0.04);
-  
-  --color-text-primary: #F8FAFC; /* Slate 50 */
-  --color-text-secondary: #CBD5E1; /* Slate 300 */
-  --color-text-muted: #64748B; /* Slate 500 */
-  
-  --color-border-subtle: rgba(139, 92, 246, 0.12);
-  --color-border-strong: rgba(139, 92, 246, 0.28);
-  --color-border-cyan: rgba(6, 182, 212, 0.2);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Light, warm paper surfaces */
+  --color-paper: #fafaf7;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f2f4ef;
+  --color-tint: #ebf5f2;
+  --color-tint-strong: #d8ede7;
+
+  /* Ink & neutral text (WCAG AA+ on #FAFAF7 and #FFFFFF) */
+  --color-ink: #14161a;
+  --color-ink-muted: #4b525e;
+  --color-ink-subtle: #646b78;
+
+  /* Brand: Deep Teal + restrained warm amber for placeholder markers */
+  --color-brand: #0f766e;
+  --color-brand-hover: #0d5e58;
+  --color-brand-soft: #115e59;
+  --color-placeholder: #9a3412;
+  --color-placeholder-bg: #fff7ed;
+  --color-placeholder-border: #fed7aa;
+
+  /* Borders */
+  --color-border: #e3e5df;
+  --color-border-strong: #c9cec5;
 }
 
 @layer base {
-  body {
-    background-color: var(--color-bg-primary);
-    color: var(--color-text-primary);
-    font-family: var(--font-sans);
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     scroll-behavior: smooth;
-    overflow-x: hidden;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: var(--color-text-primary);
   }
 
-  /* Custom Neon Scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: hidden;
   }
-  ::-webkit-scrollbar-track {
-    background: #07050F;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
   }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(139, 92, 246, 0.25);
-    border-radius: 9999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(139, 92, 246, 0.5);
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  
-  .glow-card {
-    position: relative;
-    overflow: hidden;
-    background: rgba(15, 12, 33, 0.6);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(139, 92, 246, 0.15);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  
-  .glow-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(6, 182, 212, 0.1), transparent);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .glow-card:hover {
-    border-color: rgba(139, 92, 246, 0.4);
-    box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.15);
-    transform: translateY(-2px);
-  }
-
-  .glow-card-cyan {
-    position: relative;
-    overflow: hidden;
-    background: rgba(15, 12, 33, 0.6);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(6, 182, 212, 0.15);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .glow-card-cyan::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(139, 92, 246, 0.1), transparent);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  .glow-card-cyan:hover {
-    border-color: rgba(6, 182, 212, 0.4);
-    box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.15);
-    transform: translateY(-2px);
-  }
-  
-  .text-glow {
-    text-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
-  }
-
-  .text-glow-cyan {
-    text-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
-  }
-
-  /* Cyber Grid Dot Pattern */
-  .bg-grid-pattern {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(139, 92, 246, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
-  }
-
-  .grid-glow-mask {
-    mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
-    -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
