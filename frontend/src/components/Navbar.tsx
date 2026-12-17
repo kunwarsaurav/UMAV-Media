@@ -11,7 +11,6 @@ import { Button } from "./Button";
 const navLinks = [
   { name: "Services", href: "/services" },
   { name: "Media network", href: "/media" },
-  { name: "Work", href: "/#work" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
@@ -44,8 +43,7 @@ export function Navbar() {
 
           <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => {
-              const isActive =
-                link.href !== "/#work" && pathname === link.href;
+              const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.name}

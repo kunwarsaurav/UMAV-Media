@@ -53,8 +53,8 @@ export default function ServicesPage() {
                 >
                   Talk to us
                 </Button>
-                <Button href="/#work" variant="outline" size="lg">
-                  See project structure
+                <Button href="#consulting" variant="outline" size="lg">
+                  Browse services
                 </Button>
               </div>
             </div>

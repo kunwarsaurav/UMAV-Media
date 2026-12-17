@@ -113,42 +113,6 @@ export const mediaStats = [
   },
 ];
 
-export interface CaseStudyPlaceholder {
-  id: string;
-  title: string;
-  category: string;
-  problem: string;
-  built: string;
-  outcome: string;
-}
-
-export const projectPlaceholders: CaseStudyPlaceholder[] = [
-  {
-    id: "project-1",
-    title: "[TODO: Client Web App]",
-    category: "Project delivery",
-    problem: "TODO: Client bottleneck or unshipped product scope.",
-    built: "TODO: Web app, APIs, or internal tool delivered.",
-    outcome: "TODO: Approved time-saved or adoption result.",
-  },
-  {
-    id: "project-2",
-    title: "[TODO: Dedicated Team]",
-    category: "Dedicated team",
-    problem: "TODO: Engineering capacity or roadmap backlog.",
-    built: "TODO: Embedded squad and weekly shipped milestones.",
-    outcome: "TODO: Release cadence or delivery outcome.",
-  },
-  {
-    id: "project-3",
-    title: "[TODO: Security Audit]",
-    category: "Security check",
-    problem: "TODO: Auth, API, or infra surface before launch.",
-    built: "TODO: Code + config audit with patch handoff.",
-    outcome: "TODO: Verified fixes and launch sign-off.",
-  },
-];
-
 export const whyUmavReasons = [
   {
     title: "Small senior team",

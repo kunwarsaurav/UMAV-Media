@@ -8,7 +8,6 @@ import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { HeroArchitectureDiagram } from "@/components/HeroArchitectureDiagram";
 import { SecurityReportPreview } from "@/components/SecurityReportPreview";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -16,7 +15,6 @@ import {
   technologyServices,
   processSteps,
   mediaStats,
-  projectPlaceholders,
   whyUmavReasons,
   homeFaqs,
 } from "@/data/siteContent";
@@ -276,59 +274,8 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* 7. WORK / PROJECTS (COMPACT PLACEHOLDERS) */}
-        <Section id="work" surface="alt" bordered>
-          <Container>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <Eyebrow>Selected work</Eyebrow>
-                <Heading as="h2" size="section" className="mt-3">
-                  Client projects &amp; case studies
-                </Heading>
-              </div>
-              <Badge variant="placeholder">TODO: Add verified case studies</Badge>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-              {projectPlaceholders.map((project) => (
-                <Card
-                  key={project.id}
-                  surface="white"
-                  padding="md"
-                  className="border-dashed border-placeholder-border/80"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-ink-subtle">
-                      {project.category}
-                    </span>
-                    <Badge variant="placeholder">TODO</Badge>
-                  </div>
-                  <Heading as="h3" size="card" className="mt-3">
-                    {project.title}
-                  </Heading>
-
-                  <dl className="mt-4 space-y-2 text-sm text-ink-muted">
-                    <div>
-                      <dt className="inline font-semibold text-ink">Problem: </dt>
-                      <dd className="inline">{project.problem}</dd>
-                    </div>
-                    <div>
-                      <dt className="inline font-semibold text-ink">Built: </dt>
-                      <dd className="inline">{project.built}</dd>
-                    </div>
-                    <div>
-                      <dt className="inline font-semibold text-ink">Outcome: </dt>
-                      <dd className="inline">{project.outcome}</dd>
-                    </div>
-                  </dl>
-                </Card>
-              ))}
-            </div>
-          </Container>
-        </Section>
-
-        {/* 8. WHY UMAV — Open editorial list */}
-        <Section surface="paper" bordered>
+        {/* 7. WHY UMAV — Open editorial list */}
+        <Section surface="alt" bordered>
           <Container>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -362,8 +309,8 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* 9. FAQ */}
-        <Section surface="alt" bordered>
+        {/* 8. FAQ */}
+        <Section surface="paper" bordered>
           <Container>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
