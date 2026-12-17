@@ -18,21 +18,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const teamPlaceholders = [
-  {
-    role: "[TODO: Founder / Principal Engineer]",
-    note: "Add name, background, and core focus (architecture, delivery, or security).",
-  },
-  {
-    role: "[TODO: Engineering / Security Lead]",
-    note: "Add name, areas of expertise, and notable technical work.",
-  },
-  {
-    role: "[TODO: Media & Distribution Lead]",
-    note: "Add name, regional network experience, and campaign operations focus.",
-  },
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -107,31 +92,6 @@ export default function AboutPage() {
                 </Card>
               ))}
             </div>
-          </Container>
-        </Section>
-
-        <Section surface="alt" bordered>
-          <Container>
-            <div className="max-w-2xl">
-              <Eyebrow>Team</Eyebrow>
-              <Heading as="h2" size="section" className="mt-3">
-                The people behind the work
-              </Heading>
-              <p className="mt-3 text-sm text-ink-muted">
-                Placeholder roster below—replace with real team names, roles, and
-                short bios before publishing.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {teamPlaceholders.map((member) => (
-                <PlaceholderNote
-                  key={member.role}
-                  label={member.role}
-                  description={member.note}
-                />
-              ))}
-            </div>
 
             <div className="mt-12 flex flex-wrap gap-3">
               <Button
@@ -140,7 +100,7 @@ export default function AboutPage() {
                 size="lg"
                 icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
               >
-                Talk to our team
+                Talk to us
               </Button>
               <Button href="/services" variant="outline" size="lg">
                 View our services
