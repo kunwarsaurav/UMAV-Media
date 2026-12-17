@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/Button";
@@ -61,6 +61,28 @@ export default function HomePage() {
             </div>
           </Container>
         </Section>
+
+        {/* TRUST STRIP — plain facts about how we work */}
+        <div className="border-y border-border bg-surface">
+          <Container>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-5 py-7 md:grid-cols-4">
+              {[
+                ["Senior-led", "You talk to the people doing the work"],
+                ["Written deliverables", "Reports, notes and handoff docs"],
+                ["Flexible engagement", "Audit, fixed project or monthly team"],
+                ["Plain language", "Clear answers, no jargon walls"],
+              ].map(([title, text]) => (
+                <li key={title} className="flex items-start gap-3">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold text-ink">{title}</p>
+                    <p className="text-sm text-ink-muted">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </div>
 
         {/* 2. WHAT WE DO — Open 2-column editorial split */}
         <Section surface="alt" bordered>
