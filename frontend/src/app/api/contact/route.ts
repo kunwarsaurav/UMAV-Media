@@ -3,6 +3,14 @@ import nodemailer from "nodemailer";
 
 const RECIPIENT_EMAIL = "pandeyashim000@gmail.com";
 
+const SERVICE_LABELS: Record<string, string> = {
+  consulting: "Software consulting",
+  outsourcing: "Outsourcing / dedicated team",
+  project: "Project delivery",
+  security: "Security check",
+  media: "Media & clipping",
+};
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -12,101 +20,151 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+const ALLOWED_SERVICES = new Set([
+  "consulting",
+  "outsourcing",
+  "project",
+  "security",
+  "media",
+]);
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+interface ContactPayload {
+  name?: unknown;
+  email?: unknown;
+  company?: unknown;
+  service?: unknown;
+  budget?: unknown;
+  message?: unknown;
+  website?: unknown;
+}
+
+/** Handles contact form submissions with server-side validation and spam honeypot protection. */
 export async function POST(request: Request) {
+  let body: ContactPayload;
   try {
-    const body = await request.json();
-    const name = String(body.name ?? "").trim();
-    const email = String(body.email ?? "").trim();
-    const company = String(body.company ?? "").trim();
-    const audience = String(body.audience ?? "").trim();
-    const budget = String(body.budget ?? "").trim();
-    const message = String(body.message ?? "").trim();
-    const contentType = String(body.contentType ?? "").trim();
-    const monthlyHours = body.monthlyHours ? String(body.monthlyHours) : "";
-    const platforms = Array.isArray(body.platforms)
-      ? body.platforms.map((p: unknown) => String(p)).join(", ")
-      : "";
+    body = (await request.json()) as ContactPayload;
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "Invalid request payload." },
+      { status: 400 }
+    );
+  }
 
-    if (!name || !email) {
-      return NextResponse.json(
-        { error: "Name and email are required." },
-        { status: 400 }
-      );
-    }
+  // Silently accept honeypot triggers to avoid signaling spambots.
+  if (typeof body.website === "string" && body.website.trim().length > 0) {
+    return NextResponse.json({ ok: true });
+  }
 
-    const smtpUser = process.env.SMTP_USER || process.env.EMAIL_USER;
-    const smtpPass = process.env.SMTP_PASS || process.env.EMAIL_PASS;
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const company = typeof body.company === "string" ? body.company.trim() : "";
+  const service = typeof body.service === "string" ? body.service.trim() : "";
+  const budget = typeof body.budget === "string" ? body.budget.trim() : "";
+  const message = typeof body.message === "string" ? body.message.trim() : "";
 
-    if (!smtpUser || !smtpPass) {
-      return NextResponse.json(
-        {
-          error:
-            "Email service is not configured on the server. Set SMTP_USER and SMTP_PASS in .env.local.",
-        },
-        { status: 500 }
-      );
-    }
+  const fieldErrors: Record<string, string> = {};
 
-    const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
-    const smtpPort = Number(process.env.SMTP_PORT || 465);
+  if (!name || name.length > 120) {
+    fieldErrors.name = "Please enter your name (max 120 characters).";
+  }
 
+  if (!email || email.length > 254 || !EMAIL_REGEX.test(email)) {
+    fieldErrors.email = "Please enter a valid email address.";
+  }
+
+  if (!ALLOWED_SERVICES.has(service)) {
+    fieldErrors.service = "Please select one of the listed service options.";
+  }
+
+  if (message.length < 10 || message.length > 4000) {
+    fieldErrors.message =
+      "Please enter a message between 10 and 4,000 characters.";
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Please check the highlighted fields and try again.",
+        fieldErrors,
+      },
+      { status: 400 }
+    );
+  }
+
+  const smtpUser = process.env.SMTP_USER || process.env.EMAIL_USER;
+  const smtpPass = process.env.SMTP_PASS || process.env.EMAIL_PASS;
+
+  if (!smtpUser || !smtpPass) {
+    console.error("Contact form: SMTP_USER / SMTP_PASS are not configured.");
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "We could not send your message right now. Please email info@umavmedia.com directly.",
+      },
+      { status: 500 }
+    );
+  }
+
+  const smtpPort = Number(process.env.SMTP_PORT || 465);
+  const serviceLabel = SERVICE_LABELS[service] ?? service;
+
+  try {
     const transporter = nodemailer.createTransport({
-      host: smtpHost,
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
       port: smtpPort,
       secure: smtpPort === 465,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
+      auth: { user: smtpUser, pass: smtpPass },
     });
 
-    const textLines = [
-      `New Campaign Plan Request from ${name}`,
-      "",
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Company / Channel: ${company || "N/A"}`,
-      `Audience Size: ${audience || "N/A"}`,
-      `Estimated Monthly Budget: ${budget || "N/A"}`,
-      `Content Format: ${contentType || "N/A"}`,
-      `Content Raw Volume: ${monthlyHours ? `${monthlyHours} Hours/Mo` : "N/A"}`,
-      `Syndication Targets: ${platforms || "N/A"}`,
-      "",
-      "Growth Focus / Message:",
-      message || "N/A",
+    const rows: [string, string][] = [
+      ["Name", name],
+      ["Email", email],
+      ["Company / channel", company || "N/A"],
+      ["Service", serviceLabel],
+      ["Budget", budget || "N/A"],
     ];
-
-    const html = `
-      <h2>New Campaign Plan Request</h2>
-      <table style="border-collapse: collapse; width: 100%; max-width: 600px; font-family: sans-serif;">
-        <tr><td style="padding: 6px 0; font-weight: bold;">Name:</td><td>${escapeHtml(name)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td>${escapeHtml(email)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Company / Channel:</td><td>${escapeHtml(company || "N/A")}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Audience Size:</td><td>${escapeHtml(audience || "N/A")}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Estimated Monthly Budget:</td><td>${escapeHtml(budget || "N/A")}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Content Format:</td><td>${escapeHtml(contentType || "N/A")}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Content Raw Volume:</td><td>${escapeHtml(monthlyHours ? `${monthlyHours} Hours/Mo` : "N/A")}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Syndication Targets:</td><td>${escapeHtml(platforms || "N/A")}</td></tr>
-      </table>
-      <h3>Growth Focus / Message</h3>
-      <p style="white-space: pre-wrap; font-family: sans-serif;">${escapeHtml(message || "N/A")}</p>
-    `;
 
     await transporter.sendMail({
       from: `"UMAV Media Contact" <${smtpUser}>`,
       to: RECIPIENT_EMAIL,
       replyTo: email,
-      subject: `New Campaign Plan Request from ${name}`,
-      text: textLines.join("\n"),
-      html,
+      subject: `New inquiry (${serviceLabel}) from ${name}`,
+      text: [...rows.map(([k, v]) => `${k}: ${v}`), "", "Message:", message].join("\n"),
+      html: `
+        <h2>New website inquiry</h2>
+        <table style="border-collapse: collapse; font-family: sans-serif;">
+          ${rows
+            .map(
+              ([k, v]) =>
+                `<tr><td style="padding: 6px 12px 6px 0; font-weight: bold;">${escapeHtml(k)}:</td><td>${escapeHtml(v)}</td></tr>`
+            )
+            .join("")}
+        </table>
+        <h3>Message</h3>
+        <p style="white-space: pre-wrap; font-family: sans-serif;">${escapeHtml(message)}</p>
+      `,
     });
-
-    return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Failed to send contact email:", error);
     return NextResponse.json(
-      { error: "Failed to send message. Please try again later." },
+      {
+        ok: false,
+        error:
+          "We could not send your message right now. Please email info@umavmedia.com directly.",
+      },
       { status: 500 }
     );
   }
+
+  return NextResponse.json(
+    {
+      ok: true,
+      message: "Your inquiry has been received.",
+    },
+    { status: 200 }
+  );
 }

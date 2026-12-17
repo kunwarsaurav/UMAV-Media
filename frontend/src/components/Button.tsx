@@ -1,10 +1,8 @@
-"use client";
-
 import * as React from "react";
-import { motion, HTMLMotionProps } from "framer-motion";
 import Link from "next/link";
 
-export interface ButtonProps extends HTMLMotionProps<"button"> {
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   href?: string;
   variant?: "primary" | "secondary" | "outline" | "ghost";
   size?: "sm" | "md" | "lg";
@@ -12,6 +10,23 @@ export interface ButtonProps extends HTMLMotionProps<"button"> {
   icon?: React.ReactNode;
 }
 
+const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
+  primary:
+    "bg-brand text-white hover:bg-brand-hover border border-brand shadow-[0_1px_2px_rgba(15,118,110,0.2)]",
+  secondary:
+    "bg-tint text-brand-soft hover:bg-tint-strong border border-tint-strong",
+  outline:
+    "bg-surface text-ink border border-border-strong hover:bg-surface-alt",
+  ghost: "bg-transparent text-ink-muted hover:text-ink hover:bg-surface-alt border border-transparent",
+};
+
+const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
+  sm: "h-9 px-4 text-sm",
+  md: "h-11 px-5 text-sm",
+  lg: "h-12 px-6 text-[0.9375rem]",
+};
+
+/** Shared button/link CTA primitive with consistent light-theme contrast and focus states. */
 export function Button({
   className = "",
   variant = "primary",
@@ -19,51 +34,29 @@ export function Button({
   href,
   children,
   icon,
+  type = "button",
   ...props
 }: ButtonProps) {
-  const baseStyles =
-    "inline-flex items-center justify-center font-semibold tracking-wider text-xs uppercase transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:pointer-events-none rounded-xl";
+  const combined = `inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-150 cursor-pointer disabled:opacity-55 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
-  const variants = {
-    primary: "bg-gradient-to-r from-brand-primary to-brand-secondary text-white shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_35px_rgba(139,92,246,0.55)] hover:brightness-110",
-    secondary: "bg-brand-accent/10 border border-brand-accent/20 text-brand-accent hover:bg-brand-accent/20 hover:shadow-[0_0_25px_rgba(6,182,212,0.3)]",
-    outline: "border border-brand-primary/35 text-text-primary hover:bg-brand-primary/10 hover:border-brand-primary/60 backdrop-blur-sm",
-    ghost: "text-text-secondary hover:text-brand-primary hover:bg-brand-primary/5",
-  };
-
-  const sizes = {
-    sm: "h-9 px-4 text-sm",
-    md: "h-11 px-6 text-sm",
-    lg: "h-14 px-8 text-base",
-  };
-
-  const combinedStyles = `${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`;
-
-  const Inner = (
-    <span className="flex items-center gap-2">
-      {children}
-      {icon && (
-        <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-          {icon}
-        </span>
-      )}
-    </span>
+  const content = (
+    <>
+      <span>{children}</span>
+      {icon && <span className="inline-flex shrink-0">{icon}</span>}
+    </>
   );
 
   if (href) {
     return (
-      <Link href={href} className={`${combinedStyles} group`}>
-        {Inner}
+      <Link href={href} className={combined}>
+        {content}
       </Link>
     );
   }
 
   return (
-    <button
-      className={`${combinedStyles} group`}
-      {...(props as any)}
-    >
-      {Inner}
+    <button type={type} className={combined} {...props}>
+      {content}
     </button>
   );
 }
