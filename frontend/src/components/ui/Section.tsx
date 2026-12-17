@@ -28,7 +28,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={`py-16 md:py-24 ${id ? "scroll-mt-20" : ""} ${surfaceClasses[surface]} ${
+      className={`py-20 md:py-28 ${id ? "scroll-mt-20" : ""} ${surfaceClasses[surface]} ${
         bordered ? "border-t border-border" : ""
       } ${className}`}
     >

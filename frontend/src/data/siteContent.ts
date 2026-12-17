@@ -95,25 +95,6 @@ export const processSteps = [
   },
 ];
 
-export const securityChecklist = [
-  {
-    title: "Web apps & APIs",
-    detail: "Authorization bypasses (IDOR), injection paths, validation gaps, and error leakage.",
-  },
-  {
-    title: "Auth & sessions",
-    detail: "Token handling, cookie flags, OAuth callbacks, and privilege boundaries.",
-  },
-  {
-    title: "Infrastructure & headers",
-    detail: "Cloud bucket permissions, CORS/CSP policies, TLS, and environment secret hygiene.",
-  },
-  {
-    title: "Dependencies & supply chain",
-    detail: "Outdated packages, known CVEs, and risky client-side bundle exposure.",
-  },
-];
-
 export const mediaStats = [
   {
     value: "60M+",
@@ -144,36 +125,27 @@ export interface CaseStudyPlaceholder {
 export const projectPlaceholders: CaseStudyPlaceholder[] = [
   {
     id: "project-1",
-    title: "[TODO: Client Web App / Platform Name]",
+    title: "[TODO: Client Web App]",
     category: "Project delivery",
-    problem:
-      "TODO: Describe the client bottleneck—manual operations, slow legacy tooling, or an unshipped product idea.",
-    built:
-      "TODO: Summarize the application, APIs, dashboards, or automation we designed and shipped.",
-    outcome:
-      "TODO: Add verified outcome metrics (time saved, launch date, or adoption numbers once approved by client).",
+    problem: "TODO: Client bottleneck or unshipped product scope.",
+    built: "TODO: Web app, APIs, or internal tool delivered.",
+    outcome: "TODO: Approved time-saved or adoption result.",
   },
   {
     id: "project-2",
-    title: "[TODO: Dedicated Engineering Team Engagement]",
+    title: "[TODO: Dedicated Team]",
     category: "Dedicated team",
-    problem:
-      "TODO: Describe the engineering capacity gap or roadmap backlog the client needed to unblock.",
-    built:
-      "TODO: Outline the embedded team setup, sprint cadence, and core modules delivered.",
-    outcome:
-      "TODO: Add verified delivery cadence or release milestones from the engagement.",
+    problem: "TODO: Engineering capacity or roadmap backlog.",
+    built: "TODO: Embedded squad and weekly shipped milestones.",
+    outcome: "TODO: Release cadence or delivery outcome.",
   },
   {
     id: "project-3",
-    title: "[TODO: Pre-Launch Security & Architecture Review]",
+    title: "[TODO: Security Audit]",
     category: "Security check",
-    problem:
-      "TODO: Describe the upcoming launch, compliance review, or auth/API surface that needed hardening.",
-    built:
-      "TODO: Summarize the audit scope, remediation patches, and verification pass.",
-    outcome:
-      "TODO: Add verified issues resolved and launch readiness result.",
+    problem: "TODO: Auth, API, or infra surface before launch.",
+    built: "TODO: Code + config audit with patch handoff.",
+    outcome: "TODO: Verified fixes and launch sign-off.",
   },
 ];
 
@@ -209,32 +181,22 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "How do the technology and media arms work together?",
     answer:
-      "Software consulting, engineering delivery, and security checks are our core technical business. Our short-form media network is how we also help creators, podcasts, and brands distribute content at scale—and it keeps our team sharp on real-world audience growth.",
+      "Software consulting, engineering delivery, and security checks are our core business. Our short-form media network helps creators and brands grow reach—and keeps our team sharp on real-world audience adoption.",
   },
   {
-    question: "Can we hire UMAV for just a security check or consulting audit?",
+    question: "Can we start with just a security check or consulting sprint?",
     answer:
-      "Yes. Many clients start with a 1–2 week architecture review or pre-launch security check. You receive a clear written report and a walkthrough call, with zero pressure to sign a longer retainer.",
+      "Yes. Many clients start with a 1–2 week architecture review or pre-launch security check. You receive a clear written report and walkthrough call with zero obligation to sign a retainer.",
   },
   {
-    question: "How do dedicated teams and outsourcing engagements work?",
+    question: "How do dedicated engineering teams integrate with us?",
     answer:
-      "Our engineers join your existing tools—Slack, Linear, Jira, and GitHub—and ship pull requests on a predictable weekly cadence. We handle web applications, internal tools, dashboards, and automation.",
-  },
-  {
-    question: "What does a security check include, and what do we get at the end?",
-    answer:
-      "We inspect your application code, auth and role logic, API endpoints, dependencies, and hosting/DNS configuration. You get a prioritized report with reproduction steps, fix guidance or patches, and a re-check after your team applies them.",
+      "Our engineers join your Slack, Linear or Jira, and GitHub to ship PRs weekly across web apps, internal dashboards, and workflow automation.",
   },
   {
     question: "How does your short-form media distribution work?",
     answer:
-      "You share long-form podcasts, streams, interviews, or brand video. We identify strong moments, edit platform-native short clips, and distribute them across our network of channels with regional reach—without relying on a single account.",
-  },
-  {
-    question: "What happens after I submit the contact form?",
-    answer:
-      "A senior member of our team reads your note and replies directly—usually within one business day—to set up a short call or ask any clarifying questions. You can also email info@umavmedia.com directly.",
+      "You share long-form podcasts, streams, or video. We select strong moments, edit platform-native clips, and publish across aligned regional channels rather than relying on one account.",
   },
 ];
 
