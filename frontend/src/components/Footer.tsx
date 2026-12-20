@@ -70,40 +70,28 @@ export function Footer() {
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
               <li>
-                <Link
-                  href="/services#consulting"
-                  className="hover:text-ink transition-colors"
-                >
-                  Software consulting &amp; audits
+                <Link href="/#security-review" className="hover:text-ink transition-colors">
+                  Security review
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services#outsourcing"
-                  className="hover:text-ink transition-colors"
-                >
-                  Dedicated engineering teams
+                <Link href="/#fixes" className="hover:text-ink transition-colors">
+                  Fixes and re-test
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services#projects"
-                  className="hover:text-ink transition-colors"
-                >
-                  End-to-end project delivery
+                <Link href="/#development" className="hover:text-ink transition-colors">
+                  Development
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services#security"
-                  className="hover:text-ink transition-colors"
-                >
-                  Application &amp; infra security checks
+                <Link href="/#clipping" className="hover:text-ink transition-colors">
+                  Clipping and editing
                 </Link>
               </li>
               <li>
-                <Link href="/media" className="hover:text-ink transition-colors">
-                  Short-form clipping &amp; distribution
+                <Link href="/#distribution" className="hover:text-ink transition-colors">
+                  Posting and distribution
                 </Link>
               </li>
             </ul>

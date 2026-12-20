@@ -250,8 +250,8 @@ export default function HomePage() {
           <Container className="pt-14 pb-14 md:pt-24 md:pb-20">
             <p className="text-sm text-ink-muted">UMAV Media · Kathmandu, Nepal</p>
             <h1 className="mt-5 max-w-4xl font-heading text-[2.1rem] font-medium leading-[1.12] tracking-[-0.01em] text-ink sm:text-5xl lg:text-[3.6rem]">
-              Security reviews and development for startups. Short-form clipping
-              for creators.
+              Security reviews and development for startups. Short&#8209;form
+              clipping for creators.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
               We check fast-built apps for security problems and fix them, build
