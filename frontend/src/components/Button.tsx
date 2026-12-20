@@ -12,7 +12,7 @@ export interface ButtonProps
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-brand text-white hover:bg-brand-hover border border-brand shadow-[0_1px_2px_rgba(91,33,182,0.25)]",
+    "bg-ink text-white hover:bg-brand-hover border border-ink hover:border-brand-hover",
   secondary:
     "bg-tint text-brand-soft hover:bg-tint-strong border border-tint-strong",
   outline:
@@ -40,7 +40,7 @@ export function Button({
   type = "button",
   ...props
 }: ButtonProps) {
-  const combined = `inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-150 cursor-pointer disabled:opacity-55 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const combined = `inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-150 cursor-pointer disabled:opacity-55 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const content = (
     <>

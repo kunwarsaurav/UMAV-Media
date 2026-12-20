@@ -2,17 +2,17 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-serif), Georgia, ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   /* Light, warm paper surfaces */
-  --color-paper: #fafaf7;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-alt: #f2f4ef;
+  --color-surface-alt: #f6f5f2;
   --color-tint: #f3effa;
   --color-tint-strong: #e4d9f5;
 
   /* Ink & neutral text (WCAG AA+ on #FAFAF7 and #FFFFFF) */
-  --color-ink: #14161a;
+  --color-ink: #16141c;
   --color-ink-muted: #4b525e;
   --color-ink-subtle: #646b78;
 
@@ -29,8 +29,8 @@
   --color-placeholder-border: #fed7aa;
 
   /* Borders */
-  --color-border: #e3e5df;
-  --color-border-strong: #c9cec5;
+  --color-border: #e7e5e0;
+  --color-border-strong: #cfccc4;
 }
 
 @layer base {
