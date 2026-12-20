@@ -4,7 +4,7 @@ import Link from "next/link";
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   href?: string;
-  variant?: "primary" | "secondary" | "outline" | "ghost";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "gold" | "onDark";
   size?: "sm" | "md" | "lg";
   children: React.ReactNode;
   icon?: React.ReactNode;
@@ -12,11 +12,14 @@ export interface ButtonProps
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-brand text-white hover:bg-brand-hover border border-brand shadow-[0_1px_2px_rgba(15,118,110,0.2)]",
+    "bg-brand text-white hover:bg-brand-hover border border-brand shadow-[0_1px_2px_rgba(91,33,182,0.25)]",
   secondary:
     "bg-tint text-brand-soft hover:bg-tint-strong border border-tint-strong",
   outline:
     "bg-surface text-ink border border-border-strong hover:bg-surface-alt",
+  gold: "bg-gold text-night hover:bg-[#d4a645] border border-gold font-semibold",
+  onDark:
+    "bg-transparent text-white border border-white/30 hover:bg-white/10",
   ghost: "bg-transparent text-ink-muted hover:text-ink hover:bg-surface-alt border border-transparent",
 };
 

@@ -22,8 +22,8 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm text-ink-muted leading-relaxed">
-              Software consulting, dedicated engineering teams, security checks,
-              and short-form media distribution from one small, hands-on team.
+              Security reviews and development for startups, and short-form
+              clipping for creators. Based in Kathmandu, Nepal.
             </p>
             <p className="mt-4 text-sm text-ink-muted">
               Direct:{" "}

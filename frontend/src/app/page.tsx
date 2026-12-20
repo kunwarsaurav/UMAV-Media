@@ -1,23 +1,59 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Clapperboard, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
-import { Card } from "@/components/ui/Card";
-import { HeroArchitectureDiagram } from "@/components/HeroArchitectureDiagram";
-import { SecurityReportPreview } from "@/components/SecurityReportPreview";
-import { FaqAccordion } from "@/components/FaqAccordion";
-import {
-  technologyServices,
-  processSteps,
-  mediaStats,
-  whyUmavReasons,
-  homeFaqs,
-} from "@/data/siteContent";
+import { mediaStats } from "@/data/siteContent";
+
+const startupServices = [
+  {
+    title: "Security review",
+    text: "We test your login, database rules, APIs and stored keys, then send a written report of every issue, ranked by risk, with the fix for each.",
+  },
+  {
+    title: "Fixes",
+    text: "Want the issues closed for you? We fix them in your code and check again afterwards.",
+  },
+  {
+    title: "Development",
+    text: "New features, internal tools and full web apps, built by engineers from our network and managed by us.",
+  },
+];
+
+const creatorSteps = [
+  "Send us your streams, podcasts or long videos.",
+  "We pick the moments people will watch to the end.",
+  "We edit vertical clips with captions and strong hooks.",
+  "Clips go out on TikTok, Instagram Reels and YouTube Shorts.",
+];
+
+const workSteps = [
+  {
+    title: "Tell us what you need",
+    text: "A short message or a call. No long forms.",
+  },
+  {
+    title: "Get a clear scope and price",
+    text: "You see exactly what we'll do and what it costs before any work starts.",
+  },
+  {
+    title: "We deliver, you get one contact",
+    text: "Vetted specialists from our network do the work. We manage it, check it and keep you updated.",
+  },
+];
+
+const reasons = [
+  "One point of contact from start to finish",
+  "Scope and price agreed before work starts",
+  "Written reports you can share with your team or investors",
+  "Happy to sign an NDA before we see your code",
+];
+
+const pathLinkClass =
+  "group flex items-center gap-4 rounded-xl border border-white/15 bg-white/5 p-5 transition-colors hover:bg-white/10";
 
 export default function HomePage() {
   return (
@@ -25,364 +61,248 @@ export default function HomePage() {
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        {/* 1. HERO */}
-        <Section surface="paper" className="pt-14 pb-20 md:pt-24 md:pb-28">
-          <Container>
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-6">
-                <Eyebrow>Technology &amp; media studio</Eyebrow>
-                <Heading as="h1" size="display" className="mt-4">
-                  Software, security and reach, from one small team.
-                </Heading>
-                <p className="mt-5 max-w-[54ch] text-base sm:text-lg text-ink-muted leading-relaxed">
-                  We build and secure software for growing businesses, and run a
-                  short-form media network that puts content in front of the
-                  right audiences.
-                </p>
+        {/* 1. HERO: what we do and for whom, in one glance */}
+        <section className="relative overflow-hidden bg-night text-white">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-brand/40 blur-3xl"
+          />
+          <Container className="relative pt-14 pb-16 md:pt-24 md:pb-24">
+            <p className="text-sm font-semibold text-gold">
+              UMAV Media · Kathmandu, Nepal
+            </p>
+            <h1 className="mt-4 max-w-4xl font-heading text-[2rem] leading-[1.15] font-semibold text-white sm:text-5xl lg:text-6xl">
+              We secure and build apps for startups, and turn creators&apos;
+              streams into short clips.
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
+              UMAV Media is an outsourcing team. We find and fix security holes
+              in apps built fast with tools like Lovable, Bolt and Supabase, and
+              we cut long streams and podcasts into daily clips for TikTok, Reels
+              and Shorts.
+            </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button
+                href="/contact"
+                variant="gold"
+                size="lg"
+                icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
+                Tell us what you need
+              </Button>
+            </div>
+
+            {/* Two clear paths */}
+            <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-16">
+              <Link href="#startups" className={pathLinkClass}>
+                <ShieldCheck className="h-7 w-7 shrink-0 text-gold" aria-hidden="true" />
+                <span className="flex-1">
+                  <span className="block font-heading font-semibold text-white">
+                    I run a startup
+                  </span>
+                  <span className="block text-sm text-white/70">
+                    Security review, fixes and development
+                  </span>
+                </span>
+                <ArrowRight
+                  className="h-5 w-5 text-white/60 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link href="#creators" className={pathLinkClass}>
+                <Clapperboard className="h-7 w-7 shrink-0 text-gold" aria-hidden="true" />
+                <span className="flex-1">
+                  <span className="block font-heading font-semibold text-white">
+                    I&apos;m a creator or streamer
+                  </span>
+                  <span className="block text-sm text-white/70">
+                    Short-form clipping and distribution
+                  </span>
+                </span>
+                <ArrowRight
+                  className="h-5 w-5 text-white/60 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </Container>
+        </section>
+
+        {/* 2. FOR STARTUPS */}
+        <section id="startups" className="scroll-mt-16 bg-paper py-16 md:py-24">
+          <Container>
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-5">
+                <Eyebrow>For startups</Eyebrow>
+                <Heading as="h2" size="section" className="mt-3">
+                  Built your app fast? Make sure it&apos;s safe before it grows.
+                </Heading>
+                <p className="mt-4 text-ink-muted leading-relaxed">
+                  Apps built quickly with AI tools often ship with open database
+                  rules, exposed keys or pages anyone can reach. We find those
+                  problems before your users or attackers do.
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3">
                   <Button
-                    href="/contact"
+                    href="/contact?service=security"
                     variant="primary"
-                    size="lg"
+                    size="md"
                     icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                   >
-                    Talk to us
+                    Ask for a security review
                   </Button>
-                  <Button href="/services" variant="outline" size="lg">
-                    See our services
+                  <Button href="/services" variant="outline" size="md">
+                    All tech services
                   </Button>
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
-                <HeroArchitectureDiagram />
-              </div>
+              <ol className="lg:col-span-7 divide-y divide-border border-y border-border">
+                {startupServices.map((item, i) => (
+                  <li key={item.title} className="flex gap-5 py-6">
+                    <span className="font-heading text-sm font-semibold text-brand">
+                      0{i + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-lg font-semibold text-ink">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 text-ink-muted leading-relaxed">
+                        {item.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </Container>
-        </Section>
+        </section>
 
-        {/* TRUST STRIP — plain facts about how we work */}
-        <div className="border-y border-border bg-surface">
+        {/* 3. FOR CREATORS */}
+        <section id="creators" className="scroll-mt-16 bg-tint py-16 md:py-24">
           <Container>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-5 py-7 md:grid-cols-4">
-              {[
-                ["Senior-led", "You talk to the people doing the work"],
-                ["Written deliverables", "Reports, notes and handoff docs"],
-                ["Flexible engagement", "Audit, fixed project or monthly team"],
-                ["Plain language", "Clear answers, no jargon walls"],
-              ].map(([title, text]) => (
-                <li key={title} className="flex items-start gap-3">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
-                  <div>
-                    <p className="text-sm font-semibold text-ink">{title}</p>
-                    <p className="text-sm text-ink-muted">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </div>
-
-        {/* 2. WHAT WE DO — Open 2-column editorial split */}
-        <Section surface="alt" bordered>
-          <Container>
-            <div className="max-w-xl">
-              <Eyebrow>What we do</Eyebrow>
-              <Heading as="h2" size="section" className="mt-3">
-                Two connected arms under one roof.
-              </Heading>
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
-              <div className="border-t border-border-strong pt-6">
-                <p className="text-xs font-semibold text-brand">Primary arm</p>
-                <Heading as="h3" size="card" className="mt-2">
-                  Technology &amp; engineering
-                </Heading>
-                <p className="mt-3 max-w-[52ch] text-sm sm:text-base text-ink-muted leading-relaxed">
-                  Software consulting, embedded engineering teams, end-to-end
-                  project delivery, and practical security checks for web apps
-                  and internal tools.
-                </p>
-                <Link
-                  href="#services"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover"
-                >
-                  <span>Explore services</span>
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="border-t border-border-strong pt-6">
-                <p className="text-xs font-semibold text-ink-subtle">
-                  Audience &amp; proof
-                </p>
-                <Heading as="h3" size="card" className="mt-2">
-                  Media &amp; distribution
-                </Heading>
-                <p className="mt-3 max-w-[52ch] text-sm sm:text-base text-ink-muted leading-relaxed">
-                  Short-form clipping and multi-channel distribution for
-                  creators, podcasts, and brands—built around sustained regional
-                  reach.
-                </p>
-                <Link
-                  href="#media-network"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover"
-                >
-                  <span>See the media network</span>
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </Container>
-        </Section>
-
-        {/* 3. SERVICES (TECHNOLOGY) — Clean cards without nested boxes */}
-        <Section id="services" surface="paper" bordered>
-          <Container>
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-xl">
-                <Eyebrow>Technology services</Eyebrow>
-                <Heading as="h2" size="section" className="mt-3">
-                  Practical engineering, clear deliverables.
-                </Heading>
-              </div>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover"
-              >
-                <span>Full service details</span>
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {technologyServices.map((service) => (
-                <Card
-                  key={service.id}
-                  surface="white"
-                  padding="lg"
-                  className="flex flex-col justify-between"
-                >
-                  <div>
-                    <p className="text-xs font-medium text-brand">
-                      {service.engagement}
-                    </p>
-                    <Heading as="h3" size="card" className="mt-2">
-                      {service.title}
-                    </Heading>
-                    <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
-                      {service.summary}
-                    </p>
-                  </div>
-
-                  <p className="mt-6 pt-4 border-t border-border text-xs sm:text-sm text-ink-muted">
-                    <span className="font-semibold text-ink">Deliverable: </span>
-                    {service.deliverables}
-                  </p>
-                </Card>
-              ))}
-            </div>
-          </Container>
-        </Section>
-
-        {/* 4. HOW WE WORK — Open horizontal timeline */}
-        <Section surface="alt" bordered>
-          <Container>
-            <div className="max-w-xl">
-              <Eyebrow>How we work</Eyebrow>
-              <Heading as="h2" size="section" className="mt-3">
-                Four steps, without agency overhead.
-              </Heading>
-            </div>
-
-            <ol className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {processSteps.map((item) => (
-                <li
-                  key={item.step}
-                  className="border-t-2 border-brand/30 pt-5"
-                >
-                  <span className="font-heading text-xs font-semibold text-brand">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-2 font-heading text-lg font-semibold text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-ink-muted leading-relaxed">
-                    {item.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </Container>
-        </Section>
-
-        {/* 5. SECURITY — Non-repetitive split */}
-        <Section id="security" surface="tint" bordered>
-          <Container>
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-5">
-                <Eyebrow>Security checks</Eyebrow>
+                <Eyebrow>For creators and streamers</Eyebrow>
                 <Heading as="h2" size="section" className="mt-3">
-                  Calm, thorough reviews before things break.
+                  Your long streams, cut into clips that get watched.
                 </Heading>
-                <p className="mt-4 max-w-[52ch] text-ink-muted leading-relaxed">
-                  We inspect the parts of your application and infrastructure
-                  where real vulnerabilities hide, then hand your engineers clear
-                  reproduction notes and fixes—with a re-check once merged.
+                <p className="mt-4 text-ink-muted leading-relaxed">
+                  You keep creating. We turn every stream or episode into a
+                  steady feed of short clips, so new viewers find you every day.
                 </p>
-
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Button href="/contact?service=security" variant="primary" size="md">
-                    Book a security check
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Button
+                    href="/contact?service=media"
+                    variant="primary"
+                    size="md"
+                    icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                  >
+                    Talk about clipping
                   </Button>
-                  <Button href="/services#security" variant="outline" size="md">
-                    See full scope
+                  <Button href="/media" variant="outline" size="md">
+                    How clipping works
                   </Button>
                 </div>
               </div>
 
               <div className="lg:col-span-7">
-                <SecurityReportPreview />
-              </div>
-            </div>
-          </Container>
-        </Section>
+                <ul className="space-y-4">
+                  {creatorSteps.map((step) => (
+                    <li key={step} className="flex items-start gap-3">
+                      <Check className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+                      <span className="text-ink leading-relaxed">{step}</span>
+                    </li>
+                  ))}
+                </ul>
 
-        {/* 6. MEDIA NETWORK SUMMARY — Open stat row */}
-        <Section id="media-network" surface="paper" bordered>
-          <Container>
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-6">
-                <Eyebrow>Media arm</Eyebrow>
-                <Heading as="h2" size="section" className="mt-3">
-                  Short-form clipping and distribution built for real reach.
-                </Heading>
-                <p className="mt-4 max-w-[54ch] text-ink-muted leading-relaxed">
-                  We turn long-form streams, podcasts, and brand footage into
-                  platform-native short clips and distribute them across regional
-                  channels—especially across South Asian and Asian audiences.
-                </p>
-                <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <Button href="/media" variant="secondary" size="md">
-                    Explore the media network
-                  </Button>
-                  <Link
-                    href="/contact?service=media"
-                    className="text-sm font-medium text-ink-muted hover:text-ink"
-                  >
-                    Ask about a campaign &rarr;
-                  </Link>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6 grid grid-cols-1 gap-8 border-t border-border pt-8 sm:grid-cols-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-10">
-                {mediaStats.map((stat) => (
-                  <div key={stat.label}>
-                    <p className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
-                      {stat.value}
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-ink">
-                      {stat.label}
-                    </p>
-                    <p className="mt-1 text-xs text-ink-subtle leading-relaxed">
-                      {stat.note}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Container>
-        </Section>
-
-        {/* 7. WHY UMAV — Open editorial list */}
-        <Section surface="alt" bordered>
-          <Container>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <Eyebrow>Why UMAV</Eyebrow>
-                <Heading as="h2" size="section" className="mt-3">
-                  Built like a small studio, not a bloated agency.
-                </Heading>
-              </div>
-
-              <div className="lg:col-span-8 divide-y divide-border border-t border-b border-border">
-                {whyUmavReasons.map((reason, index) => (
-                  <div
-                    key={reason.title}
-                    className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-6"
-                  >
-                    <span className="font-heading text-xs font-semibold text-brand shrink-0">
-                      0{index + 1}
-                    </span>
-                    <div>
-                      <h3 className="font-heading text-base font-semibold text-ink">
-                        {reason.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-ink-muted leading-relaxed max-w-[60ch]">
-                        {reason.description}
-                      </p>
+                <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-tint-strong pt-6">
+                  {mediaStats.map((stat) => (
+                    <div key={stat.label} className="flex flex-col">
+                      <dt className="text-xs text-ink-muted sm:text-sm">
+                        {stat.label}
+                      </dt>
+                      <dd className="order-first font-heading text-2xl font-semibold text-ink sm:text-3xl">
+                        {stat.value}
+                      </dd>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </dl>
               </div>
             </div>
           </Container>
-        </Section>
+        </section>
 
-        {/* 8. FAQ */}
-        <Section surface="paper" bordered>
+        {/* 4. HOW IT WORKS + TRUST */}
+        <section className="bg-paper py-16 md:py-24">
           <Container>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <Eyebrow>FAQ</Eyebrow>
-                <Heading as="h2" size="section" className="mt-3">
-                  Common questions
-                </Heading>
-              </div>
-              <div className="lg:col-span-8">
-                <FaqAccordion items={homeFaqs} />
-              </div>
+            <Eyebrow>How it works</Eyebrow>
+            <Heading as="h2" size="section" className="mt-3 max-w-2xl">
+              Three simple steps, whatever you need.
+            </Heading>
+            <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+              {workSteps.map((step, i) => (
+                <li key={step.title}>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-night font-heading text-sm font-semibold text-gold">
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-4 font-heading text-lg font-semibold text-ink">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 text-ink-muted leading-relaxed">
+                    {step.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            <ul className="mt-14 grid grid-cols-1 gap-x-8 gap-y-3 border-t border-border pt-8 sm:grid-cols-2">
+              {reasons.map((reason) => (
+                <li key={reason} className="flex items-start gap-3">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                  <span className="text-ink-muted">{reason}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-8 text-sm text-ink-muted">
+              Need something else? We also help with design, marketing and
+              back-office support.{" "}
+              <Link href="/contact" className="font-medium text-brand hover:underline">
+                Ask us
+              </Link>
+              .
+            </p>
+          </Container>
+        </section>
+
+        {/* 5. CONTACT CTA */}
+        <section className="bg-night py-16 text-white md:py-20">
+          <Container className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-xl">
+              <h2 className="font-heading text-2xl font-semibold text-white sm:text-3xl">
+                Tell us what you&apos;re working on.
+              </h2>
+              <p className="mt-3 text-white/75">
+                Send a short note. We usually reply within one business day.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Button
+                href="/contact"
+                variant="gold"
+                size="lg"
+                icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
+                Contact us
+              </Button>
+              <Button href="mailto:info@umavmedia.com" variant="onDark" size="lg">
+                info@umavmedia.com
+              </Button>
             </div>
           </Container>
-        </Section>
-
-        {/* 10. CONTACT CTA BAND */}
-        <Section surface="paper" bordered>
-          <Container>
-            <div className="rounded-xl border border-tint-strong bg-tint p-8 sm:p-12 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-xl">
-                <Eyebrow>Start a conversation</Eyebrow>
-                <Heading as="h2" size="section" className="mt-3">
-                  Tell us what you&apos;re building or reviewing.
-                </Heading>
-                <p className="mt-3 text-ink-muted leading-relaxed">
-                  Send a short note and a senior team member will reply within
-                  one business day.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Button
-                  href="/contact"
-                  variant="primary"
-                  size="lg"
-                  icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-                >
-                  Talk to us
-                </Button>
-                <Button
-                  href="mailto:info@umavmedia.com"
-                  variant="outline"
-                  size="lg"
-                >
-                  info@umavmedia.com
-                </Button>
-              </div>
-            </div>
-          </Container>
-        </Section>
+        </section>
       </main>
 
       <Footer />

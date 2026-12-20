@@ -8,7 +8,6 @@ import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Card } from "@/components/ui/Card";
-import { PlaceholderNote } from "@/components/ui/PlaceholderNote";
 import { whyUmavReasons } from "@/data/siteContent";
 
 export const metadata: Metadata = {
@@ -63,10 +62,6 @@ export default function AboutPage() {
                   and distributing them across a wide channel network. That work
                   keeps us grounded in how audiences actually behave online.
                 </p>
-                <PlaceholderNote
-                  label="TODO: Add founding year, city/timezone, and company story specifics"
-                  description="Replace this block with exact founding details, primary working hours/timezone, and any specific milestones you want highlighted."
-                />
               </div>
             </div>
           </Container>
