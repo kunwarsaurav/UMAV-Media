@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://umavmedia.com";
+const BASE_URL = "https://www.umavmedia.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/services", "/media", "/about", "/contact"];

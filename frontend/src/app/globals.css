@@ -7,26 +7,27 @@
   /* Light, warm paper surfaces */
   --color-paper: #fafaf7;
   --color-surface: #ffffff;
-  --color-surface-alt: #f2f4ef;
-  --color-tint: #ebf5f2;
-  --color-tint-strong: #d8ede7;
+  --color-surface-alt: #f5f3f1;
+  --color-tint: #f2eef9;
+  --color-tint-strong: #e4dbf3;
 
   /* Ink & neutral text (WCAG AA+ on #FAFAF7 and #FFFFFF) */
   --color-ink: #14161a;
   --color-ink-muted: #4b525e;
   --color-ink-subtle: #646b78;
 
-  /* Brand: Deep Teal + restrained warm amber for placeholder markers */
-  --color-brand: #0f766e;
-  --color-brand-hover: #0d5e58;
-  --color-brand-soft: #115e59;
+  /* Brand: logo purple, with logo gold as a small accent */
+  --color-brand: #4c2485;
+  --color-brand-hover: #3a1a68;
+  --color-brand-soft: #432075;
+  --color-gold: #b08a45;
   --color-placeholder: #9a3412;
   --color-placeholder-bg: #fff7ed;
   --color-placeholder-border: #fed7aa;
 
   /* Borders */
-  --color-border: #e3e5df;
-  --color-border-strong: #c9cec5;
+  --color-border: #e8e5e1;
+  --color-border-strong: #d2ced0;
 }
 
 @layer base {

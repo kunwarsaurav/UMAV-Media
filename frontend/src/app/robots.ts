@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/",
     },
-    sitemap: "https://umavmedia.com/sitemap.xml",
+    sitemap: "https://www.umavmedia.com/sitemap.xml",
   };
 }

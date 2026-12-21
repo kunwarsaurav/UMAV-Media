@@ -29,8 +29,7 @@ export function HeroArchitectureDiagram() {
               <span className="text-xs font-medium text-brand">3–5 day audits</span>
             </div>
             <p className="mt-1 text-sm text-ink-muted leading-relaxed">
-              Fixed-scope web apps and company sites, embedded developers, and
-              pre-launch security reviews with fix PRs.
+              Web apps, company sites, and security reviews with fix PRs.
             </p>
           </div>
         </div>
@@ -51,8 +50,7 @@ export function HeroArchitectureDiagram() {
               <span className="text-xs text-ink-subtle">60M+ views</span>
             </div>
             <p className="mt-1 text-sm text-ink-muted leading-relaxed">
-              Long streams, podcasts, and launch videos turned into vertical
-              clips across 1,000+ partner channels.
+              Streams and podcasts turned into vertical clips across 1,000+ partner channels.
             </p>
           </div>
         </div>

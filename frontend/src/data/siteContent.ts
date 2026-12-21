@@ -17,9 +17,9 @@ export const technologyServices: ServiceItem[] = [
     id: "security",
     title: "Security review & fixes",
     summary:
-      "For live or pre-launch apps—especially fast-built products on Next.js, Supabase, Lovable, or Bolt—where open database rules or broken auth can expose user data.",
+      "For live or pre-launch apps, especially on Next.js, Supabase, Lovable, or Bolt, where weak database rules or login flaws can expose user data.",
     deliverables:
-      "Risk-ranked report in plain English, a walkthrough call, reviewable fix PRs, and a re-test of every patch.",
+      "Plain-English report, walkthrough call, fix PRs, and a re-test.",
     engagement: "Fixed-price audit",
     turnaround: "3–5 business days",
     ctaLabel: "Book a security review",
@@ -34,9 +34,9 @@ export const technologyServices: ServiceItem[] = [
     id: "projects",
     title: "Website & web app builds",
     summary:
-      "You bring the product or business goal; we design, build, harden, and launch your marketing site, SaaS app, storefront, or client portal end to end.",
+      "Marketing sites, SaaS apps, storefronts, and client portals, designed, built, and launched end to end.",
     deliverables:
-      "Production codebase in your GitHub repo, SEO & sitemap setup, security headers, and handover docs.",
+      "Code in your GitHub repo, SEO setup, security headers, and handover docs.",
     engagement: "Fixed-scope build",
     turnaround: "3–8 weeks typical",
     ctaLabel: "Scope a build",
@@ -51,9 +51,9 @@ export const technologyServices: ServiceItem[] = [
     id: "outsourcing",
     title: "Dedicated engineering team",
     summary:
-      "Need steady shipping capacity without months of hiring? Embed vetted full-stack engineers directly into your Slack, Linear, and GitHub.",
+      "Full-stack engineers working in your Slack, Linear, and GitHub, without months of hiring.",
     deliverables:
-      "Weekly shipped PRs, test coverage, shared issue tracking, and one project lead managing delivery.",
+      "Weekly shipped PRs, shared issue tracking, and one project lead.",
     engagement: "Monthly squad",
     turnaround: "Starts in ~1 week",
     ctaLabel: "Discuss an embedded team",
@@ -68,9 +68,9 @@ export const technologyServices: ServiceItem[] = [
     id: "consulting",
     title: "Architecture & pre-build blueprint",
     summary:
-      "A short technical engagement before you commit engineering budget—reviewing existing bottlenecks, build-vs-buy choices, and system design.",
+      "A short review before you commit budget: bottlenecks, build-or-buy choices, and system design.",
     deliverables:
-      "Written architecture blueprint, risk checklist, and milestone plan your own team or ours can execute.",
+      "Written blueprint, risk checklist, and milestone plan.",
     engagement: "1–2 week review",
     turnaround: "5–10 business days",
     ctaLabel: "Book an architecture review",

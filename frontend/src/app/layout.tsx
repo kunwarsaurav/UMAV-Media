@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   description:
     "UMAV Media designs, builds, and secures every kind of website and web app—company sites, SaaS products, storefronts, and portals—ready for market and protected against attackers, backed by short-form media distribution.",
-  metadataBase: new URL("https://umavmedia.com"),
+  metadataBase: new URL("https://www.umavmedia.com"),
   alternates: {
     canonical: "/",
   },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: "UMAV Media | Design, Security & Launch for Modern Websites",
     description:
       "Custom websites and web apps built secure and market-ready, application security reviews, and short-form content distribution.",
-    url: "https://umavmedia.com",
+    url: "https://www.umavmedia.com",
     siteName: "UMAV Media",
     locale: "en_US",
     type: "website",

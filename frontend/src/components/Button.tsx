@@ -12,7 +12,7 @@ export interface ButtonProps
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-brand text-white hover:bg-brand-hover border border-brand shadow-[0_1px_2px_rgba(15,118,110,0.2)]",
+    "bg-brand text-white hover:bg-brand-hover border border-brand shadow-[0_1px_2px_rgba(76,36,133,0.2)]",
   secondary:
     "bg-tint text-brand-soft hover:bg-tint-strong border border-tint-strong",
   outline:

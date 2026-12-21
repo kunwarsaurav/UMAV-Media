@@ -13,7 +13,7 @@ export function Eyebrow({ children, className = "" }: EyebrowProps) {
     >
       <span
         aria-hidden="true"
-        className="h-1.5 w-1.5 rounded-full bg-brand shrink-0"
+        className="h-1.5 w-1.5 rounded-full bg-gold shrink-0"
       />
       <span>{children}</span>
     </p>

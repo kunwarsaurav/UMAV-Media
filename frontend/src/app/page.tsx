@@ -15,7 +15,6 @@ import {
   technologyServices,
   processSteps,
   mediaStats,
-  whyUmavReasons,
   homeFaqs,
 } from "@/data/siteContent";
 
@@ -32,12 +31,12 @@ export default function HomePage() {
               <div className="lg:col-span-6">
                 <Eyebrow>Kathmandu, Nepal &middot; Software, security &amp; media</Eyebrow>
                 <Heading as="h1" size="display" className="mt-4">
-                  We build and secure web products—and distribute the content that grows them.
+                  We build and secure web products for startups.
                 </Heading>
                 <p className="mt-5 max-w-[54ch] text-base sm:text-lg text-ink-muted leading-relaxed">
-                  We design and ship startups&apos; web apps and websites, audit
-                  and patch security holes in fast-built codebases, and turn
-                  long streams and podcasts into clips across 1,000+ channels.
+                  Websites and web apps designed, shipped, and security-checked
+                  by one team. We also turn long streams and podcasts into
+                  short clips for creators and brands.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -62,62 +61,8 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* 2. WHAT WE DO — Open 2-column editorial split */}
-        <Section surface="alt" bordered>
-          <Container>
-            <div className="max-w-2xl">
-              <Eyebrow>Two arms, one team</Eyebrow>
-              <Heading as="h2" size="section" className="mt-3">
-                Started in media distribution. Built into a software and security studio.
-              </Heading>
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
-              <div className="border-t border-border-strong pt-6">
-                <p className="text-xs font-semibold text-brand">For startups &amp; businesses</p>
-                <Heading as="h3" size="card" className="mt-2">
-                  Product builds, security reviews &amp; dev teams
-                </Heading>
-                <p className="mt-3 max-w-[52ch] text-sm sm:text-base text-ink-muted leading-relaxed">
-                  Fixed-scope websites and SaaS apps, 3–5 day security audits
-                  with pull-request fixes (Next.js, Supabase, Lovable, Bolt),
-                  and dedicated engineers embedded in your repo.
-                </p>
-                <Link
-                  href="#services"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover"
-                >
-                  <span>Explore engineering &amp; security</span>
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="border-t border-border-strong pt-6">
-                <p className="text-xs font-semibold text-ink-subtle">
-                  For creators, podcasts &amp; brands
-                </p>
-                <Heading as="h3" size="card" className="mt-2">
-                  Short-form clipping &amp; channel network
-                </Heading>
-                <p className="mt-3 max-w-[52ch] text-sm sm:text-base text-ink-muted leading-relaxed">
-                  Long-form streams, interviews, and product videos edited into
-                  native vertical clips and distributed across TikTok, Reels,
-                  Shorts, and regional partner pages.
-                </p>
-                <Link
-                  href="#media-network"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover"
-                >
-                  <span>See the media network</span>
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </Container>
-        </Section>
-
         {/* 3. SERVICES — 4 non-overlapping buyer offers with clear turnaround */}
-        <Section id="services" surface="paper" bordered>
+        <Section id="services" surface="alt" bordered>
           <Container>
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div className="max-w-xl">
@@ -176,7 +121,7 @@ export default function HomePage() {
         </Section>
 
         {/* 4. HOW WE WORK — Open horizontal timeline */}
-        <Section surface="alt" bordered>
+        <Section surface="paper" bordered>
           <Container>
             <div className="max-w-xl">
               <Eyebrow>How we work</Eyebrow>
@@ -216,10 +161,7 @@ export default function HomePage() {
                   What an actual security finding looks like.
                 </Heading>
                 <p className="mt-4 max-w-[52ch] text-ink-muted leading-relaxed">
-                  Whether we build your site from scratch or review an app
-                  shipped quickly with AI builders, we check real authorization,
-                  database rules, browser keys, and security headers—then open
-                  fix PRs and re-test every patch.
+                  We check logins, database rules, exposed keys, and security headers, then open fix PRs and re-test every patch.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -249,10 +191,7 @@ export default function HomePage() {
                   Short-form clipping and distribution built for real reach.
                 </Heading>
                 <p className="mt-4 max-w-[54ch] text-ink-muted leading-relaxed">
-                  We turn long-form streams, podcasts, and brand footage into
-                  platform-native vertical clips and distribute them across your
-                  accounts and our regional network channels—especially across
-                  South Asian and Asian audiences.
+                  We turn streams, podcasts, and brand footage into vertical clips and publish them on your accounts and our network channels, with a focus on South Asian and Asian audiences.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-4">
                   <Button href="/media" variant="secondary" size="md">
@@ -286,43 +225,8 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* 7. WHY UMAV — Open editorial list */}
-        <Section surface="alt" bordered>
-          <Container>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <Eyebrow>What you can expect</Eyebrow>
-                <Heading as="h2" size="section" className="mt-3">
-                  Built like a small studio, not a bloated agency.
-                </Heading>
-              </div>
-
-              <div className="lg:col-span-8 divide-y divide-border border-t border-b border-border">
-                {whyUmavReasons.map((reason, index) => (
-                  <div
-                    key={reason.title}
-                    className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-6"
-                  >
-                    <span className="font-heading text-xs font-semibold text-brand shrink-0">
-                      0{index + 1}
-                    </span>
-                    <div>
-                      <h3 className="font-heading text-base font-semibold text-ink">
-                        {reason.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-ink-muted leading-relaxed max-w-[60ch]">
-                        {reason.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Container>
-        </Section>
-
         {/* 8. FAQ */}
-        <Section surface="paper" bordered>
+        <Section surface="alt" bordered>
           <Container>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -338,37 +242,35 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* 9. CONTACT CTA BAND */}
+        {/* CONTACT CTA */}
         <Section surface="paper" bordered>
           <Container>
-            <div className="rounded-xl border border-tint-strong bg-tint p-8 sm:p-12 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="rounded-2xl bg-ink p-8 sm:p-12 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl">
-                <Eyebrow>Start a conversation</Eyebrow>
-                <Heading as="h2" size="section" className="mt-3">
+                <h2 className="font-heading !text-white text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">
                   Tell us what you&apos;re building, securing, or clipping.
-                </Heading>
-                <p className="mt-3 text-ink-muted leading-relaxed">
+                </h2>
+                <p className="mt-3 text-white/75 leading-relaxed">
                   Send a short note about your app, site, or channel. We reply
                   within one business day with clear next steps.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="flex flex-col items-start gap-3 shrink-0 lg:items-end">
                 <Button
                   href="/contact"
-                  variant="primary"
+                  variant="outline"
                   size="lg"
                   icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                 >
                   Talk to us
                 </Button>
-                <Button
+                <a
                   href="mailto:info@umavmedia.com"
-                  variant="outline"
-                  size="lg"
+                  className="text-sm text-white/75 hover:text-white"
                 >
                   info@umavmedia.com
-                </Button>
+                </a>
               </div>
             </div>
           </Container>
