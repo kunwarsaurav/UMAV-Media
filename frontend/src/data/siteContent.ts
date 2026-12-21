@@ -16,7 +16,7 @@ export const technologyServices: ServiceItem[] = [
     summary:
       "Practical advice on architecture, technical trade-offs, and product scope before your team commits months of engineering time.",
     deliverables:
-      "Written architecture notes, codebase review, prioritized technical roadmap, and direct working sessions with your founders or leads.",
+      "Written architecture notes, codebase review, prioritized roadmap, and direct sessions with your founders or leads.",
     engagement: "1–2 week audit or ongoing advisory",
     details: [
       "Codebase and database bottleneck reviews for growing products",
@@ -28,42 +28,42 @@ export const technologyServices: ServiceItem[] = [
     id: "outsourcing",
     title: "Outsourcing & dedicated teams",
     summary:
-      "Reliable engineers embedded directly into your Slack, Linear, and GitHub workflow to ship web apps, internal tools, and automation.",
+      "Vetted engineers embedded into your Slack, Linear, and GitHub workflow to ship web apps, internal tools, and automation.",
     deliverables:
-      "Weekly shipped PRs, clean documentation, shared issue tracking, and direct daily communication with the engineers writing the code.",
+      "Weekly shipped PRs, clean documentation, shared issue tracking, and one project lead managing delivery.",
     engagement: "Monthly dedicated team or fractional squad",
     details: [
-      "Full-stack web applications (Next.js, React, Node.js, Python, Postgres)",
+      "Full-stack web applications (Next.js, React, Node.js, Supabase, Postgres)",
       "Internal admin dashboards, billing workflows, and data pipelines",
-      "Maintenance, test coverage, and steady feature velocity without hiring overhead",
+      "Maintenance, test coverage, and steady feature velocity",
     ],
   },
   {
     id: "projects",
     title: "Project delivery",
     summary:
-      "You bring the business problem; we scope, design, build, test, and launch the software end to end with clear milestones.",
+      "You bring the problem; we scope, design, build, test, and launch the software end to end with a fixed scope agreed up front.",
     deliverables:
-      "Production web app or platform, automated tests, deployment setup, and clean source handoff to your team.",
+      "Working software in your repository, automated tests, deployment setup, and clean handover notes.",
     engagement: "Fixed-scope project (typically 4–12 weeks)",
     details: [
       "Customer-facing SaaS products, marketing platforms, and portals",
-      "Custom workflow automation connecting CRMs, payments, and APIs",
+      "Custom workflow automation connecting payments, CRMs, and APIs",
       "Clear weekly demos so there are no surprises at launch",
     ],
   },
   {
     id: "security",
-    title: "Security checks",
+    title: "Security checks & fixes",
     summary:
-      "Focused application and infrastructure reviews that catch real risks early—written in plain language your engineers can act on immediately.",
+      "Focused reviews for fast-built apps (including Next.js, Supabase, Lovable, or Bolt)—plus pull requests and a re-test to close findings.",
     deliverables:
-      "Prioritized findings report with reproduction steps, concrete code/config fixes, and a follow-up verification pass.",
-    engagement: "Pre-launch or quarterly security check",
+      "Risk-ranked report in plain language, a walkthrough call, optional fix PRs, and verification re-testing.",
+    engagement: "Fixed-price review or pre-launch check",
     details: [
-      "Authentication, session management, and role/permission boundaries",
-      "API authorization, input validation, and rate-limiting gaps",
-      "Dependency vulnerabilities, exposed secrets, DNS, CORS, and cloud policies",
+      "Login, session handling, password reset, and permission boundaries",
+      "Database access rules (e.g. Supabase row-level security) and API routes",
+      "Exposed keys, dependency CVEs, hosting headers, and third-party configs",
     ],
   },
 ];
@@ -71,27 +71,27 @@ export const technologyServices: ServiceItem[] = [
 export const processSteps = [
   {
     step: "01",
-    title: "Discover",
+    title: "Intro & discovery",
     description:
-      "We read the existing code, talk through business constraints, and agree on what actually needs to be solved.",
+      "We learn what you have built or create, inspect existing code or goals, and confirm if we are the right fit.",
   },
   {
     step: "02",
-    title: "Plan",
+    title: "Fixed scope & quote",
     description:
-      "We map out the architecture, security boundaries, milestones, and fixed or monthly scope before writing production code.",
+      "You get a written scope with deliverables, timeline, and a clear fixed or monthly price before any work starts.",
   },
   {
     step: "03",
-    title: "Build",
+    title: "Build or audit",
     description:
-      "We ship in small, reviewable increments with regular check-ins—or run the clipping and distribution workflow for media campaigns.",
+      "One project lead coordinates vetted engineers, security specialists, or editors and reviews everything before you see it.",
   },
   {
     step: "04",
-    title: "Support",
+    title: "Handover & re-test",
     description:
-      "We stay around for handover, verification checks, ongoing iteration, and performance tracking after launch.",
+      "You receive the code, report, or clips with full ownership—and for security work, we re-test once fixes land.",
   },
 ];
 
@@ -115,52 +115,52 @@ export const mediaStats = [
 
 export const whyUmavReasons = [
   {
-    title: "Small senior team",
+    title: "One lead, vetted specialists",
     description:
-      "You work with the people actually designing, reviewing, and writing the software—not layers of account managers.",
+      "You talk directly to one project lead who assigns and reviews work from vetted engineers, security reviewers, or video editors.",
   },
   {
-    title: "Direct communication",
+    title: "Permission first & NDA-ready",
     description:
-      "Plain answers, clear tradeoffs, and weekly progress you can click through and test yourself.",
+      "We only test systems you own with written scope approval, and we are happy to sign an NDA before seeing code or footage.",
   },
   {
-    title: "Engineering plus real audience understanding",
+    title: "You own every deliverable",
     description:
-      "Running our own media network means we know how products get discovered and adopted—not just how code compiles.",
+      "All source code, security reports, and edited clips belong to you in your own repositories and accounts.",
   },
   {
-    title: "Security-minded by default",
+    title: "Engineering plus audience reach",
     description:
-      "Auth boundaries, input validation, and dependency hygiene are part of every build, not an expensive afterthought.",
+      "Running an active short-form media network keeps our team sharp on how real products get discovered and adopted.",
   },
   {
-    title: "Flexible engagement",
+    title: "Plain language, clear scope",
     description:
-      "Start with a focused security check or consulting sprint before committing to a full project or monthly team.",
+      "Reports, quotes, and weekly updates are written so a non-technical founder can follow every decision without guesswork.",
   },
 ];
 
 export const homeFaqs: FaqItem[] = [
   {
-    question: "How do the technology and media arms work together?",
+    question: "How much does a security review cost, and what do you need?",
     answer:
-      "Software consulting, engineering delivery, and security checks are our core business. Our short-form media network helps creators and brands grow reach—and keeps our team sharp on real-world audience adoption.",
+      "It depends on the size of your app. After a short intro call we send a fixed price before anything starts—we usually just need read access to your code, a test account, and written approval of the scope.",
   },
   {
-    question: "Can we start with just a security check or consulting sprint?",
+    question: "Who actually does the engineering, security, and clipping work?",
     answer:
-      "Yes. Many clients start with a 1–2 week architecture review or pre-launch security check. You receive a clear written report and walkthrough call with zero obligation to sign a retainer.",
+      "Specialists from our vetted network chosen for each job: security engineers, full-stack developers, or video editors. One project lead manages the work and reviews everything before it reaches you.",
   },
   {
-    question: "How do dedicated engineering teams integrate with us?",
+    question: "How do dedicated teams and project delivery work?",
     answer:
-      "Our engineers join your Slack, Linear or Jira, and GitHub to ship PRs weekly across web apps, internal dashboards, and workflow automation.",
+      "Our engineers join your Slack, Linear or Jira, and GitHub to ship pull requests weekly—or take on a fixed-scope web app or internal tool end to end from Kathmandu, Nepal with regular video check-ins.",
   },
   {
-    question: "How does your short-form media distribution work?",
+    question: "How does short-form clipping and distribution usually run?",
     answer:
-      "You share long-form podcasts, streams, or video. We select strong moments, edit platform-native clips, and publish across aligned regional channels rather than relying on one account.",
+      "Usually month to month. You send streams, podcasts, or long-form video; we agree on clip volume and platforms, edit vertical clips, and publish across your accounts or our regional distribution channels.",
   },
 ];
 

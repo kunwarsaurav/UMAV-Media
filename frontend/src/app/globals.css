@@ -2,35 +2,31 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-serif), Georgia, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   /* Light, warm paper surfaces */
-  --color-paper: #ffffff;
+  --color-paper: #fafaf7;
   --color-surface: #ffffff;
-  --color-surface-alt: #f6f5f2;
-  --color-tint: #f3effa;
-  --color-tint-strong: #e4d9f5;
+  --color-surface-alt: #f2f4ef;
+  --color-tint: #ebf5f2;
+  --color-tint-strong: #d8ede7;
 
   /* Ink & neutral text (WCAG AA+ on #FAFAF7 and #FFFFFF) */
-  --color-ink: #16141c;
+  --color-ink: #14161a;
   --color-ink-muted: #4b525e;
   --color-ink-subtle: #646b78;
 
-  /* Brand: royal purple + gold, taken from the UMAV bull logo */
-  --color-brand: #5b21b6;
-  --color-brand-hover: #4c1d95;
-  --color-brand-soft: #4c1d95;
-  --color-night: #1a0f2e;
-  --color-night-soft: #2a1a47;
-  --color-gold: #e2b65a;
-  --color-gold-deep: #a87a1f;
+  /* Brand: Deep Teal + restrained warm amber for placeholder markers */
+  --color-brand: #0f766e;
+  --color-brand-hover: #0d5e58;
+  --color-brand-soft: #115e59;
   --color-placeholder: #9a3412;
   --color-placeholder-bg: #fff7ed;
   --color-placeholder-border: #fed7aa;
 
   /* Borders */
-  --color-border: #e7e5e0;
-  --color-border-strong: #cfccc4;
+  --color-border: #e3e5df;
+  --color-border-strong: #c9cec5;
 }
 
 @layer base {
@@ -57,7 +53,7 @@
   h6 {
     font-family: var(--font-heading);
     color: var(--color-ink);
-    letter-spacing: 0;
+    letter-spacing: -0.02em;
   }
 
   a:focus-visible,

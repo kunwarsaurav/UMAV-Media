@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Source_Serif_4, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 
-const sourceSerif = Source_Serif_4({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-serif",
+  weight: ["500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -18,19 +18,19 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "UMAV Media | App Security & Development for Startups, Clipping for Creators",
+    default: "UMAV Media | Software Consulting, Security & Media Distribution",
     template: "%s | UMAV Media",
   },
   description:
-    "UMAV Media is an outsourcing team in Kathmandu, Nepal. We find and fix security holes in startup apps, build software, and turn creators' streams and podcasts into short clips.",
+    "UMAV Media is a hands-on technology and media studio in Kathmandu, Nepal offering software consulting, dedicated engineering teams, security reviews and fixes, and short-form content distribution.",
   metadataBase: new URL("https://umavmedia.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "UMAV Media | App Security & Development for Startups, Clipping for Creators",
+    title: "UMAV Media | Software Consulting, Security & Media Distribution",
     description:
-      "Security reviews, fixes and development for startups, and short-form clipping for creators.",
+      "Software consulting, engineering delivery, app security reviews, and short-form content distribution from one focused team.",
     url: "https://umavmedia.com",
     siteName: "UMAV Media",
     locale: "en_US",
@@ -50,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sourceSerif.variable} ${inter.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-paper text-ink antialiased selection:bg-tint-strong selection:text-ink">
         <a

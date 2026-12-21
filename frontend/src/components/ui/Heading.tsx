@@ -10,9 +10,9 @@ interface HeadingProps {
 }
 
 const sizeClasses: Record<NonNullable<HeadingProps["size"]>, string> = {
-  display: "text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.12] tracking-[-0.012em]",
-  section: "text-2xl sm:text-3xl lg:text-[2.125rem] font-semibold leading-[1.2] tracking-[-0.008em]",
-  card: "text-lg sm:text-xl font-semibold leading-snug tracking-normal",
+  display: "text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.12] tracking-tight",
+  section: "text-2xl sm:text-3xl lg:text-[2.125rem] font-semibold leading-[1.2] tracking-tight",
+  card: "text-lg sm:text-xl font-semibold leading-snug tracking-tight",
   sub: "text-base font-semibold leading-snug",
 };
 

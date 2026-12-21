@@ -4,7 +4,7 @@ import Link from "next/link";
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   href?: string;
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "gold" | "onDark";
+  variant?: "primary" | "secondary" | "outline" | "ghost";
   size?: "sm" | "md" | "lg";
   children: React.ReactNode;
   icon?: React.ReactNode;
@@ -12,15 +12,13 @@ export interface ButtonProps
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-ink text-white hover:bg-brand-hover border border-ink hover:border-brand-hover",
+    "bg-brand text-white hover:bg-brand-hover border border-brand shadow-[0_1px_2px_rgba(15,118,110,0.2)]",
   secondary:
     "bg-tint text-brand-soft hover:bg-tint-strong border border-tint-strong",
   outline:
     "bg-surface text-ink border border-border-strong hover:bg-surface-alt",
-  gold: "bg-gold text-night hover:bg-[#d4a645] border border-gold font-semibold",
-  onDark:
-    "bg-transparent text-white border border-white/30 hover:bg-white/10",
-  ghost: "bg-transparent text-ink-muted hover:text-ink hover:bg-surface-alt border border-transparent",
+  ghost:
+    "bg-transparent text-ink-muted hover:text-ink hover:bg-surface-alt border border-transparent",
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
@@ -40,7 +38,7 @@ export function Button({
   type = "button",
   ...props
 }: ButtonProps) {
-  const combined = `inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-150 cursor-pointer disabled:opacity-55 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const combined = `inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-150 cursor-pointer disabled:opacity-55 disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   const content = (
     <>

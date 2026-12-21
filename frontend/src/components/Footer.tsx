@@ -22,8 +22,9 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm text-ink-muted leading-relaxed">
-              Security reviews and development for startups, and short-form
-              clipping for creators. Based in Kathmandu, Nepal.
+              Software consulting, dedicated engineering teams, app security
+              reviews, and short-form content distribution. Based in Kathmandu,
+              Nepal.
             </p>
             <p className="mt-4 text-sm text-ink-muted">
               Direct:{" "}
@@ -70,28 +71,40 @@ export function Footer() {
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
               <li>
-                <Link href="/#security-review" className="hover:text-ink transition-colors">
-                  Security review
+                <Link
+                  href="/services#consulting"
+                  className="hover:text-ink transition-colors"
+                >
+                  Software consulting &amp; audits
                 </Link>
               </li>
               <li>
-                <Link href="/#fixes" className="hover:text-ink transition-colors">
-                  Fixes and re-test
+                <Link
+                  href="/services#outsourcing"
+                  className="hover:text-ink transition-colors"
+                >
+                  Dedicated engineering teams
                 </Link>
               </li>
               <li>
-                <Link href="/#development" className="hover:text-ink transition-colors">
-                  Development
+                <Link
+                  href="/services#projects"
+                  className="hover:text-ink transition-colors"
+                >
+                  End-to-end project delivery
                 </Link>
               </li>
               <li>
-                <Link href="/#clipping" className="hover:text-ink transition-colors">
-                  Clipping and editing
+                <Link
+                  href="/services#security"
+                  className="hover:text-ink transition-colors"
+                >
+                  Security reviews &amp; fixes
                 </Link>
               </li>
               <li>
-                <Link href="/#distribution" className="hover:text-ink transition-colors">
-                  Posting and distribution
+                <Link href="/media" className="hover:text-ink transition-colors">
+                  Short-form clipping &amp; distribution
                 </Link>
               </li>
             </ul>
@@ -100,7 +113,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; 2026 UMAV Media. All rights reserved.</p>
-          <p>umavmedia.com</p>
+          <p>Kathmandu, Nepal &middot; umavmedia.com</p>
         </div>
       </Container>
     </footer>

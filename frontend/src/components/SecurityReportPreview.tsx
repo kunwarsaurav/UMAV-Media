@@ -3,19 +3,19 @@ import { CheckCircle2, Lock } from "lucide-react";
 const auditAreas = [
   {
     area: "Authentication & sessions",
-    detail: "Token handling, cookie flags, OAuth flows, and role permissions.",
+    detail: "Login, password reset, cookie flags, and role/permission boundaries.",
   },
   {
-    area: "API routes & validation",
-    detail: "IDOR checks, rate limits, schema validation, and error leakage.",
+    area: "Database rules & API routes",
+    detail: "Supabase row-level security, IDOR checks, validation, and rate limits.",
   },
   {
-    area: "Dependencies & secrets",
-    detail: "Lockfile CVEs, exposed keys, and client bundle inspection.",
+    area: "Exposed keys & dependencies",
+    detail: "Secrets leaked in client bundles, third-party tokens, and lockfile CVEs.",
   },
   {
-    area: "Hosting, DNS & headers",
-    detail: "CSP, CORS, TLS, and storage/database access policies.",
+    area: "Fixes & verification re-test",
+    detail: "Reviewable pull requests for findings plus a re-test before launch.",
   },
 ];
 
@@ -31,7 +31,7 @@ export function SecurityReportPreview() {
           </span>
         </div>
         <span className="text-xs font-medium text-ink-muted">
-          Written report + walkthrough call
+          Written report + fix re-test
         </span>
       </div>
 

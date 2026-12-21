@@ -9,8 +9,8 @@ import { Container } from "./ui/Container";
 import { Button } from "./Button";
 
 const navLinks = [
-  { name: "For startups", href: "/services" },
-  { name: "For creators", href: "/media" },
+  { name: "Services", href: "/services" },
+  { name: "Media network", href: "/media" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
@@ -62,7 +62,7 @@ export function Navbar() {
 
           <div className="hidden md:flex items-center">
             <Button href="/contact" variant="primary" size="sm">
-              Contact us
+              Talk to us
             </Button>
           </div>
 
@@ -108,7 +108,7 @@ export function Navbar() {
               size="md"
               className="w-full"
             >
-              Contact us
+              Talk to us
             </Button>
           </div>
         </nav>
