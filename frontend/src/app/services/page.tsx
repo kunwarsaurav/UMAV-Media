@@ -10,12 +10,12 @@ import { Heading } from "@/components/ui/Heading";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { SecurityReportPreview } from "@/components/SecurityReportPreview";
-import { technologyServices, processSteps } from "@/data/siteContent";
+import { technologyServices, processSteps, siteTypesBuilt } from "@/data/siteContent";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Software consulting, dedicated engineering teams, end-to-end project delivery, and application security checks from UMAV Media.",
+    "Design, development, and security hardening for every kind of website and web app—company sites, SaaS products, storefronts, and portals.",
   alternates: { canonical: "/services" },
 };
 
@@ -37,12 +37,12 @@ export default function ServicesPage() {
             <div className="max-w-3xl">
               <Eyebrow>Technology services</Eyebrow>
               <Heading as="h1" size="display" className="mt-4">
-                Software consulting, delivery teams, and security checks.
+                Every kind of site, built secure and market-ready.
               </Heading>
               <p className="mt-5 max-w-[65ch] text-base sm:text-lg text-ink-muted leading-relaxed">
-                We work with founders, product leads, and growing teams who need
-                senior engineering help without multi-layer agency overhead. Start
-                with a scoped review or bring us in to build end to end.
+                From company sites and custom storefronts to SaaS apps and
+                internal portals, we design, engineer, and lock down your
+                product against attackers before launch.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button
@@ -57,6 +57,30 @@ export default function ServicesPage() {
                   Browse services
                 </Button>
               </div>
+            </div>
+          </Container>
+        </Section>
+
+        {/* Types of sites we build */}
+        <Section surface="paper" bordered>
+          <Container>
+            <div className="max-w-2xl">
+              <Eyebrow>Built for any format</Eyebrow>
+              <Heading as="h2" size="section" className="mt-3">
+                What we design, secure, and ship
+              </Heading>
+            </div>
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {siteTypesBuilt.map((item) => (
+                <Card key={item.type} surface="white" padding="md">
+                  <h3 className="font-heading text-base font-semibold text-ink">
+                    {item.type}
+                  </h3>
+                  <p className="mt-2 text-sm text-ink-muted leading-relaxed">
+                    {item.detail}
+                  </p>
+                </Card>
+              ))}
             </div>
           </Container>
         </Section>

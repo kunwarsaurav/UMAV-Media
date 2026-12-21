@@ -12,58 +12,58 @@ export interface ServiceItem {
 export const technologyServices: ServiceItem[] = [
   {
     id: "consulting",
-    title: "Software consulting",
+    title: "Site design & software consulting",
     summary:
-      "Practical advice on architecture, technical trade-offs, and product scope before your team commits months of engineering time.",
+      "Clear architecture, UX structure, and technical planning for any type of website or web app before your team commits months of build time.",
     deliverables:
-      "Written architecture notes, codebase review, prioritized roadmap, and direct sessions with your founders or leads.",
-    engagement: "1–2 week audit or ongoing advisory",
+      "Site architecture, UX/page blueprint, codebase review, and direct sessions with your founders or product leads.",
+    engagement: "1–2 week blueprint or audit",
     details: [
-      "Codebase and database bottleneck reviews for growing products",
+      "Marketing sites, SaaS products, marketplaces, and customer portals",
+      "Codebase, SEO, performance, and database bottleneck reviews",
       "Build-vs-buy decisions and third-party integration planning",
-      "System architecture diagrams and milestone scoping for new builds",
     ],
   },
   {
     id: "outsourcing",
-    title: "Outsourcing & dedicated teams",
+    title: "Dedicated engineering teams",
     summary:
-      "Vetted engineers embedded into your Slack, Linear, and GitHub workflow to ship web apps, internal tools, and automation.",
+      "Vetted engineers embedded into your Slack, Linear, and GitHub workflow to design, build, and harden web apps and internal tools.",
     deliverables:
       "Weekly shipped PRs, clean documentation, shared issue tracking, and one project lead managing delivery.",
-    engagement: "Monthly dedicated team or fractional squad",
+    engagement: "Monthly team or fractional squad",
     details: [
-      "Full-stack web applications (Next.js, React, Node.js, Supabase, Postgres)",
-      "Internal admin dashboards, billing workflows, and data pipelines",
-      "Maintenance, test coverage, and steady feature velocity",
+      "Full-stack web apps (Next.js, React, Node.js, Supabase, Postgres)",
+      "Internal admin dashboards, billing workflows, and custom portals",
+      "Ongoing feature velocity, test coverage, and hardening",
     ],
   },
   {
     id: "projects",
-    title: "Project delivery",
+    title: "Market-ready website delivery",
     summary:
-      "You bring the problem; we scope, design, build, test, and launch the software end to end with a fixed scope agreed up front.",
+      "We design, build, secure, and launch every kind of client website—company sites, SaaS platforms, storefronts, and portals—with fixed scope agreed up front.",
     deliverables:
-      "Working software in your repository, automated tests, deployment setup, and clean handover notes.",
-    engagement: "Fixed-scope project (typically 4–12 weeks)",
+      "Responsive production site in your repository, SEO/metadata setup, security headers, and clean handover notes.",
+    engagement: "Fixed-scope build (typically 3–10 weeks)",
     details: [
-      "Customer-facing SaaS products, marketing platforms, and portals",
-      "Custom workflow automation connecting payments, CRMs, and APIs",
-      "Clear weekly demos so there are no surprises at launch",
+      "Company & product sites, custom storefronts, SaaS apps, and portals",
+      "Performance, accessibility, SEO sitemap/robots, and payment/CRM APIs",
+      "Clear weekly demos so your launch hits the market cleanly",
     ],
   },
   {
     id: "security",
-    title: "Security checks & fixes",
+    title: "Security hardening & reviews",
     summary:
-      "Focused reviews for fast-built apps (including Next.js, Supabase, Lovable, or Bolt)—plus pull requests and a re-test to close findings.",
+      "Protect your site and fast-built apps (Next.js, Supabase, Lovable, Bolt) from prying eyes and attackers—with concrete fixes and re-testing.",
     deliverables:
-      "Risk-ranked report in plain language, a walkthrough call, optional fix PRs, and verification re-testing.",
-    engagement: "Fixed-price review or pre-launch check",
+      "Risk-ranked report in plain language, HTTP header/CSP hardening, optional fix PRs, and verification re-testing.",
+    engagement: "Pre-launch check or hardening sprint",
     details: [
       "Login, session handling, password reset, and permission boundaries",
-      "Database access rules (e.g. Supabase row-level security) and API routes",
-      "Exposed keys, dependency CVEs, hosting headers, and third-party configs",
+      "Database access rules (Supabase RLS), API routes, and CSP/security headers",
+      "Exposed keys, dependency CVEs, hosting configs, and third-party leaks",
     ],
   },
 ];
@@ -92,6 +92,25 @@ export const processSteps = [
     title: "Handover & re-test",
     description:
       "You receive the code, report, or clips with full ownership—and for security work, we re-test once fixes land.",
+  },
+];
+
+export const siteTypesBuilt = [
+  {
+    type: "Company & product sites",
+    detail: "Fast, accessible marketing sites built to convert and rank cleanly.",
+  },
+  {
+    type: "SaaS & web applications",
+    detail: "Authenticated dashboards, billing flows, and multi-tenant APIs.",
+  },
+  {
+    type: "Storefronts & marketplaces",
+    detail: "Checkout-ready commerce and booking flows with locked-down payments.",
+  },
+  {
+    type: "Client portals & internal tools",
+    detail: "Role-gated admin panels, CRMs, and automated operational workflows.",
   },
 ];
 

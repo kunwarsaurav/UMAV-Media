@@ -18,19 +18,19 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "UMAV Media | Software Consulting, Security & Media Distribution",
+    default: "UMAV Media | Design, Security & Launch for Modern Websites",
     template: "%s | UMAV Media",
   },
   description:
-    "UMAV Media is a hands-on technology and media studio in Kathmandu, Nepal offering software consulting, dedicated engineering teams, security reviews and fixes, and short-form content distribution.",
+    "UMAV Media designs, builds, and secures every kind of website and web app—company sites, SaaS products, storefronts, and portals—ready for market and protected against attackers, backed by short-form media distribution.",
   metadataBase: new URL("https://umavmedia.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "UMAV Media | Software Consulting, Security & Media Distribution",
+    title: "UMAV Media | Design, Security & Launch for Modern Websites",
     description:
-      "Software consulting, engineering delivery, app security reviews, and short-form content distribution from one focused team.",
+      "Custom websites and web apps built secure and market-ready, application security reviews, and short-form content distribution.",
     url: "https://umavmedia.com",
     siteName: "UMAV Media",
     locale: "en_US",

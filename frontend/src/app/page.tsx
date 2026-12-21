@@ -32,12 +32,13 @@ export default function HomePage() {
               <div className="lg:col-span-6">
                 <Eyebrow>Technology &amp; media studio &middot; Kathmandu, Nepal</Eyebrow>
                 <Heading as="h1" size="display" className="mt-4">
-                  Software, security and reach, from one small team.
+                  Every kind of site, built secure and ready for market.
                 </Heading>
                 <p className="mt-5 max-w-[54ch] text-base sm:text-lg text-ink-muted leading-relaxed">
-                  We help startups ship reliable software, catch security gaps in
-                  fast-built apps, and turn long streams and podcasts into
-                  short-form clips that reach new audiences.
+                  We design, build, and harden websites and web apps—from
+                  company sites and storefronts to full SaaS products—protecting
+                  them from attackers while our media network helps you win real
+                  audiences.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -76,12 +77,12 @@ export default function HomePage() {
               <div className="border-t border-border-strong pt-6">
                 <p className="text-xs font-semibold text-brand">Primary arm</p>
                 <Heading as="h3" size="card" className="mt-2">
-                  Technology &amp; security
+                  Design, engineering &amp; security
                 </Heading>
                 <p className="mt-3 max-w-[52ch] text-sm sm:text-base text-ink-muted leading-relaxed">
-                  Software consulting, embedded engineering teams, end-to-end
-                  project delivery, and security reviews &amp; fixes for startups
-                  building on Next.js, Supabase, Lovable, or Bolt.
+                  End-to-end websites, SaaS platforms, portals, and dedicated
+                  teams—hardened with CSP headers, locked-down database rules,
+                  and pre-launch security reviews.
                 </p>
                 <Link
                   href="#services"
@@ -203,13 +204,13 @@ export default function HomePage() {
               <div className="lg:col-span-5">
                 <Eyebrow>Security checks &amp; fixes</Eyebrow>
                 <Heading as="h2" size="section" className="mt-3">
-                  Close security gaps before users or attackers find them.
+                  Protected from prying eyes before you go live.
                 </Heading>
                 <p className="mt-4 max-w-[52ch] text-ink-muted leading-relaxed">
-                  Apps shipped quickly—especially with AI builders—often go live
-                  with open database rules, exposed browser keys, or missing
-                  authorization checks. We test with written permission, deliver
-                  plain-language fixes, and re-test after patches land.
+                  Whether we build your site from scratch or review an app
+                  shipped with AI tools, we lock down database rules, browser
+                  keys, auth flows, and HTTP security headers—then re-test every
+                  fix before market launch.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">

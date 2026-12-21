@@ -29,8 +29,8 @@ export function HeroArchitectureDiagram() {
               <span className="text-xs font-medium text-brand">Primary arm</span>
             </div>
             <p className="mt-1 text-sm text-ink-muted leading-relaxed">
-              Consulting, dedicated engineers, end-to-end builds, and pre-launch
-              security checks.
+              Every kind of site &amp; web app—designed for market, hardened with
+              security checks, and built to stay safe from attackers.
             </p>
           </div>
         </div>

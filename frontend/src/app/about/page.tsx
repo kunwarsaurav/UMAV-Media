@@ -28,13 +28,13 @@ export default function AboutPage() {
             <div className="max-w-3xl">
               <Eyebrow>About UMAV Media</Eyebrow>
               <Heading as="h1" size="display" className="mt-4">
-                A small studio built around shipping software and growing audiences.
+                A small studio built around shipping secure websites and growing audiences.
               </Heading>
               <p className="mt-5 max-w-[65ch] text-base sm:text-lg text-ink-muted leading-relaxed">
-                Most software teams do not think about distribution, and most media
-                teams cannot build or secure software. UMAV Media grew out of
-                doing both in-house—helping clients engineer dependable products
-                while running a short-form content network that reaches real people.
+                Most web agencies ignore security, and most security shops never
+                build for real customers or distribution. Based in Kathmandu,
+                Nepal, UMAV Media designs and hardens every kind of website and
+                web app while running an active short-form media network.
               </p>
             </div>
           </Container>
