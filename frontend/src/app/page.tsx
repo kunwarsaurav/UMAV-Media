@@ -30,15 +30,14 @@ export default function HomePage() {
           <Container>
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-6">
-                <Eyebrow>Technology &amp; media studio &middot; Kathmandu, Nepal</Eyebrow>
+                <Eyebrow>Kathmandu, Nepal &middot; Software, security &amp; media</Eyebrow>
                 <Heading as="h1" size="display" className="mt-4">
-                  Every kind of site, built secure and ready for market.
+                  We build and secure web products—and distribute the content that grows them.
                 </Heading>
                 <p className="mt-5 max-w-[54ch] text-base sm:text-lg text-ink-muted leading-relaxed">
-                  We design, build, and harden websites and web apps—from
-                  company sites and storefronts to full SaaS products—protecting
-                  them from attackers while our media network helps you win real
-                  audiences.
+                  We design and ship startups&apos; web apps and websites, audit
+                  and patch security holes in fast-built codebases, and turn
+                  long streams and podcasts into clips across 1,000+ channels.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -48,10 +47,10 @@ export default function HomePage() {
                     size="lg"
                     icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                   >
-                    Talk to us
+                    Book a 15-min intro call
                   </Button>
                   <Button href="/services" variant="outline" size="lg">
-                    See our services
+                    See services &amp; scope
                   </Button>
                 </div>
               </div>
@@ -66,44 +65,44 @@ export default function HomePage() {
         {/* 2. WHAT WE DO — Open 2-column editorial split */}
         <Section surface="alt" bordered>
           <Container>
-            <div className="max-w-xl">
-              <Eyebrow>What we do</Eyebrow>
+            <div className="max-w-2xl">
+              <Eyebrow>Two arms, one team</Eyebrow>
               <Heading as="h2" size="section" className="mt-3">
-                Two connected arms under one roof.
+                Started in media distribution. Built into a software and security studio.
               </Heading>
             </div>
 
             <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
               <div className="border-t border-border-strong pt-6">
-                <p className="text-xs font-semibold text-brand">Primary arm</p>
+                <p className="text-xs font-semibold text-brand">For startups &amp; businesses</p>
                 <Heading as="h3" size="card" className="mt-2">
-                  Design, engineering &amp; security
+                  Product builds, security reviews &amp; dev teams
                 </Heading>
                 <p className="mt-3 max-w-[52ch] text-sm sm:text-base text-ink-muted leading-relaxed">
-                  End-to-end websites, SaaS platforms, portals, and dedicated
-                  teams—hardened with CSP headers, locked-down database rules,
-                  and pre-launch security reviews.
+                  Fixed-scope websites and SaaS apps, 3–5 day security audits
+                  with pull-request fixes (Next.js, Supabase, Lovable, Bolt),
+                  and dedicated engineers embedded in your repo.
                 </p>
                 <Link
                   href="#services"
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover"
                 >
-                  <span>Explore services</span>
+                  <span>Explore engineering &amp; security</span>
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
 
               <div className="border-t border-border-strong pt-6">
                 <p className="text-xs font-semibold text-ink-subtle">
-                  Audience &amp; proof
+                  For creators, podcasts &amp; brands
                 </p>
                 <Heading as="h3" size="card" className="mt-2">
-                  Media &amp; clipping network
+                  Short-form clipping &amp; channel network
                 </Heading>
                 <p className="mt-3 max-w-[52ch] text-sm sm:text-base text-ink-muted leading-relaxed">
-                  Short-form clipping and multi-channel distribution for
-                  creators, podcasts, and brands—built around sustained reach
-                  across TikTok, Reels, and Shorts.
+                  Long-form streams, interviews, and product videos edited into
+                  native vertical clips and distributed across TikTok, Reels,
+                  Shorts, and regional partner pages.
                 </p>
                 <Link
                   href="#media-network"
@@ -117,21 +116,21 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* 3. SERVICES (TECHNOLOGY) — Clean cards without nested boxes */}
+        {/* 3. SERVICES — 4 non-overlapping buyer offers with clear turnaround */}
         <Section id="services" surface="paper" bordered>
           <Container>
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div className="max-w-xl">
-                <Eyebrow>Technology services</Eyebrow>
+                <Eyebrow>How you can hire us</Eyebrow>
                 <Heading as="h2" size="section" className="mt-3">
-                  Practical engineering, clear deliverables.
+                  Four clear engagements, fixed scope upfront.
                 </Heading>
               </div>
               <Link
                 href="/services"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover"
               >
-                <span>Full service details</span>
+                <span>Compare full scope</span>
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -145,9 +144,10 @@ export default function HomePage() {
                   className="flex flex-col justify-between"
                 >
                   <div>
-                    <p className="text-xs font-medium text-brand">
-                      {service.engagement}
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium">
+                      <span className="text-brand">{service.engagement}</span>
+                      <span className="text-ink-subtle">{service.turnaround}</span>
+                    </div>
                     <Heading as="h3" size="card" className="mt-2">
                       {service.title}
                     </Heading>
@@ -156,10 +156,19 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <p className="mt-6 pt-4 border-t border-border text-xs sm:text-sm text-ink-muted">
-                    <span className="font-semibold text-ink">Deliverable: </span>
-                    {service.deliverables}
-                  </p>
+                  <div className="mt-6 pt-4 border-t border-border flex flex-col gap-3">
+                    <p className="text-xs sm:text-sm text-ink-muted">
+                      <span className="font-semibold text-ink">You get: </span>
+                      {service.deliverables}
+                    </p>
+                    <Link
+                      href={`/contact?service=${service.serviceParam}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover self-start"
+                    >
+                      <span>{service.ctaLabel}</span>
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </Card>
               ))}
             </div>
@@ -172,7 +181,7 @@ export default function HomePage() {
             <div className="max-w-xl">
               <Eyebrow>How we work</Eyebrow>
               <Heading as="h2" size="section" className="mt-3">
-                One lead for your project, vetted specialists behind it.
+                One lead for your project, written scope before you pay.
               </Heading>
             </div>
 
@@ -197,28 +206,28 @@ export default function HomePage() {
           </Container>
         </Section>
 
-        {/* 5. SECURITY — Non-repetitive split */}
+        {/* 5. SECURITY — Concrete sample audit finding proof */}
         <Section id="security" surface="tint" bordered>
           <Container>
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <Eyebrow>Security checks &amp; fixes</Eyebrow>
+                <Eyebrow>Security proof</Eyebrow>
                 <Heading as="h2" size="section" className="mt-3">
-                  Protected from prying eyes before you go live.
+                  What an actual security finding looks like.
                 </Heading>
                 <p className="mt-4 max-w-[52ch] text-ink-muted leading-relaxed">
                   Whether we build your site from scratch or review an app
-                  shipped with AI tools, we lock down database rules, browser
-                  keys, auth flows, and HTTP security headers—then re-test every
-                  fix before market launch.
+                  shipped quickly with AI builders, we check real authorization,
+                  database rules, browser keys, and security headers—then open
+                  fix PRs and re-test every patch.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Button href="/contact?service=security" variant="primary" size="md">
-                    Book a security check
+                    Book a 3–5 day audit
                   </Button>
                   <Button href="/services#security" variant="outline" size="md">
-                    See full scope
+                    See full audit scope
                   </Button>
                 </div>
               </div>
@@ -282,7 +291,7 @@ export default function HomePage() {
           <Container>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <Eyebrow>Why UMAV</Eyebrow>
+                <Eyebrow>What you can expect</Eyebrow>
                 <Heading as="h2" size="section" className="mt-3">
                   Built like a small studio, not a bloated agency.
                 </Heading>
@@ -336,11 +345,11 @@ export default function HomePage() {
               <div className="max-w-xl">
                 <Eyebrow>Start a conversation</Eyebrow>
                 <Heading as="h2" size="section" className="mt-3">
-                  Tell us what you&apos;re building or creating.
+                  Tell us what you&apos;re building, securing, or clipping.
                 </Heading>
                 <p className="mt-3 text-ink-muted leading-relaxed">
-                  Send a short note about your app, engineering need, or channel.
-                  We usually reply within one business day.
+                  Send a short note about your app, site, or channel. We reply
+                  within one business day with clear next steps.
                 </p>
               </div>
 

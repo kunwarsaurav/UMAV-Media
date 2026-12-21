@@ -6,11 +6,11 @@ import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/Button";
 
 export const serviceOptions = [
-  { value: "consulting", label: "Software consulting" },
-  { value: "outsourcing", label: "Outsourcing & dedicated team" },
-  { value: "project", label: "End-to-end project delivery" },
-  { value: "security", label: "Security check" },
-  { value: "media", label: "Media & short-form clipping" },
+  { value: "security", label: "Security review & fixes (3–5 day audit)" },
+  { value: "project", label: "Website or web app build (fixed scope)" },
+  { value: "outsourcing", label: "Dedicated engineering team (monthly)" },
+  { value: "consulting", label: "Architecture & pre-build blueprint" },
+  { value: "media", label: "Short-form clipping & distribution" },
 ] as const;
 
 const budgetOptions = [

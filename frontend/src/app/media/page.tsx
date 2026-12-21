@@ -9,7 +9,6 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { Stat } from "@/components/ui/Stat";
 import { mediaStats, mediaWorkflowSteps } from "@/data/siteContent";
 
 export const metadata: Metadata = {
@@ -65,7 +64,7 @@ export default function MediaPage() {
 
       <main id="main-content" className="flex-1">
         {/* Hero */}
-        <Section surface="paper" className="pt-12 pb-16 md:pt-18 md:pb-20">
+        <Section surface="paper" className="pt-14 pb-16 md:pt-20 md:pb-24">
           <Container>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
@@ -74,10 +73,10 @@ export default function MediaPage() {
                   Short-form clipping and distribution built for sustained reach.
                 </Heading>
                 <p className="mt-5 max-w-[65ch] text-base sm:text-lg text-ink-muted leading-relaxed">
-                  Alongside our software work, UMAV Media runs a content
+                  Alongside software engineering, UMAV Media runs a content
                   distribution network. We turn long-form videos, podcasts, and
-                  streams into short-form clips and distribute them across
-                  channels—especially across South Asian and Asian audiences.
+                  streams into short-form clips and publish them across your
+                  accounts and regional partner channels.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Button
@@ -94,21 +93,24 @@ export default function MediaPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+              <div className="lg:col-span-5 grid grid-cols-1 gap-6 border-t border-border pt-6 sm:grid-cols-3 lg:grid-cols-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
                 {mediaStats.map((stat) => (
-                  <Stat
-                    key={stat.label}
-                    value={stat.value}
-                    label={stat.label}
-                    note={stat.note}
-                  />
+                  <div key={stat.label}>
+                    <p className="font-heading text-3xl font-semibold tracking-tight text-ink">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-ink">
+                      {stat.label}
+                    </p>
+                    <p className="text-xs text-ink-subtle">{stat.note}</p>
+                  </div>
                 ))}
               </div>
             </div>
           </Container>
         </Section>
 
-        {/* Workflow */}
+        {/* Workflow — open horizontal steps */}
         <Section surface="alt" bordered>
           <Container>
             <div className="max-w-2xl">
@@ -122,11 +124,11 @@ export default function MediaPage() {
               </p>
             </div>
 
-            <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {mediaWorkflowSteps.map((step) => (
                 <li
                   key={step.num}
-                  className="rounded-xl border border-border bg-surface p-6"
+                  className="border-t-2 border-brand/30 pt-5"
                 >
                   <span className="font-heading text-xs font-semibold text-brand">
                     {step.num}
@@ -143,19 +145,15 @@ export default function MediaPage() {
           </Container>
         </Section>
 
-        {/* Verticals: Creators, Brands, Podcasts */}
+        {/* Verticals — clean cards without nested boxes */}
         <Section surface="paper" bordered>
           <Container>
             <div className="space-y-8">
               {mediaVerticals.map((item) => (
-                <Card
-                  key={item.id}
-                  surface="white"
-                  padding="lg"
-                >
+                <Card key={item.id} surface="white" padding="lg">
                   <div
                     id={item.id}
-                    className="grid grid-cols-1 gap-6 lg:grid-cols-12 scroll-mt-24"
+                    className="grid grid-cols-1 gap-8 lg:grid-cols-12 scroll-mt-24"
                   >
                     <div className="lg:col-span-7">
                       <Badge variant="brand">{item.eyebrow}</Badge>
@@ -166,7 +164,7 @@ export default function MediaPage() {
                         {item.description}
                       </p>
                     </div>
-                    <div className="lg:col-span-5 rounded-xl border border-border bg-paper p-5">
+                    <div className="lg:col-span-5 border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
                       <h3 className="font-heading text-sm font-semibold text-ink">
                         What we package
                       </h3>

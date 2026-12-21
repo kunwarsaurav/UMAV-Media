@@ -6,64 +6,79 @@ export interface ServiceItem {
   summary: string;
   deliverables: string;
   engagement: string;
+  turnaround: string;
+  ctaLabel: string;
+  serviceParam: "security" | "project" | "outsourcing" | "consulting" | "media";
   details: string[];
 }
 
 export const technologyServices: ServiceItem[] = [
   {
-    id: "consulting",
-    title: "Site design & software consulting",
+    id: "security",
+    title: "Security review & fixes",
     summary:
-      "Clear architecture, UX structure, and technical planning for any type of website or web app before your team commits months of build time.",
+      "For live or pre-launch apps—especially fast-built products on Next.js, Supabase, Lovable, or Bolt—where open database rules or broken auth can expose user data.",
     deliverables:
-      "Site architecture, UX/page blueprint, codebase review, and direct sessions with your founders or product leads.",
-    engagement: "1–2 week blueprint or audit",
+      "Risk-ranked report in plain English, a walkthrough call, reviewable fix PRs, and a re-test of every patch.",
+    engagement: "Fixed-price audit",
+    turnaround: "3–5 business days",
+    ctaLabel: "Book a security review",
+    serviceParam: "security",
     details: [
-      "Marketing sites, SaaS products, marketplaces, and customer portals",
-      "Codebase, SEO, performance, and database bottleneck reviews",
-      "Build-vs-buy decisions and third-party integration planning",
-    ],
-  },
-  {
-    id: "outsourcing",
-    title: "Dedicated engineering teams",
-    summary:
-      "Vetted engineers embedded into your Slack, Linear, and GitHub workflow to design, build, and harden web apps and internal tools.",
-    deliverables:
-      "Weekly shipped PRs, clean documentation, shared issue tracking, and one project lead managing delivery.",
-    engagement: "Monthly team or fractional squad",
-    details: [
-      "Full-stack web apps (Next.js, React, Node.js, Supabase, Postgres)",
-      "Internal admin dashboards, billing workflows, and custom portals",
-      "Ongoing feature velocity, test coverage, and hardening",
+      "Authentication, session cookies, password resets, and role boundaries",
+      "Supabase row-level security (RLS) policies and API route authorization",
+      "Exposed browser keys, dependency CVEs, and CSP/security headers",
     ],
   },
   {
     id: "projects",
-    title: "Market-ready website delivery",
+    title: "Website & web app builds",
     summary:
-      "We design, build, secure, and launch every kind of client website—company sites, SaaS platforms, storefronts, and portals—with fixed scope agreed up front.",
+      "You bring the product or business goal; we design, build, harden, and launch your marketing site, SaaS app, storefront, or client portal end to end.",
     deliverables:
-      "Responsive production site in your repository, SEO/metadata setup, security headers, and clean handover notes.",
-    engagement: "Fixed-scope build (typically 3–10 weeks)",
+      "Production codebase in your GitHub repo, SEO & sitemap setup, security headers, and handover docs.",
+    engagement: "Fixed-scope build",
+    turnaround: "3–8 weeks typical",
+    ctaLabel: "Scope a build",
+    serviceParam: "project",
     details: [
       "Company & product sites, custom storefronts, SaaS apps, and portals",
-      "Performance, accessibility, SEO sitemap/robots, and payment/CRM APIs",
-      "Clear weekly demos so your launch hits the market cleanly",
+      "Stripe/payment flows, CRM integrations, and database architecture",
+      "Weekly staging demos so nothing surprises you before launch",
     ],
   },
   {
-    id: "security",
-    title: "Security hardening & reviews",
+    id: "outsourcing",
+    title: "Dedicated engineering team",
     summary:
-      "Protect your site and fast-built apps (Next.js, Supabase, Lovable, Bolt) from prying eyes and attackers—with concrete fixes and re-testing.",
+      "Need steady shipping capacity without months of hiring? Embed vetted full-stack engineers directly into your Slack, Linear, and GitHub.",
     deliverables:
-      "Risk-ranked report in plain language, HTTP header/CSP hardening, optional fix PRs, and verification re-testing.",
-    engagement: "Pre-launch check or hardening sprint",
+      "Weekly shipped PRs, test coverage, shared issue tracking, and one project lead managing delivery.",
+    engagement: "Monthly squad",
+    turnaround: "Starts in ~1 week",
+    ctaLabel: "Discuss an embedded team",
+    serviceParam: "outsourcing",
     details: [
-      "Login, session handling, password reset, and permission boundaries",
-      "Database access rules (Supabase RLS), API routes, and CSP/security headers",
-      "Exposed keys, dependency CVEs, hosting configs, and third-party leaks",
+      "Next.js, React, TypeScript, Node.js, Python, Postgres & Supabase",
+      "Internal admin dashboards, billing workflows, and automation",
+      "Architecture consulting and ongoing maintenance included",
+    ],
+  },
+  {
+    id: "consulting",
+    title: "Architecture & pre-build blueprint",
+    summary:
+      "A short technical engagement before you commit engineering budget—reviewing existing bottlenecks, build-vs-buy choices, and system design.",
+    deliverables:
+      "Written architecture blueprint, risk checklist, and milestone plan your own team or ours can execute.",
+    engagement: "1–2 week review",
+    turnaround: "5–10 business days",
+    ctaLabel: "Book an architecture review",
+    serviceParam: "consulting",
+    details: [
+      "Codebase & database performance bottleneck analysis",
+      "Schema design, third-party vendor selection, and cost estimates",
+      "Direct working sessions with your founders or engineering lead",
     ],
   },
 ];
@@ -71,27 +86,27 @@ export const technologyServices: ServiceItem[] = [
 export const processSteps = [
   {
     step: "01",
-    title: "Intro & discovery",
+    title: "15-min intro call",
     description:
-      "We learn what you have built or create, inspect existing code or goals, and confirm if we are the right fit.",
+      "You walk us through your app, product idea, or channel. If we are not the right fit, we tell you on the call.",
   },
   {
     step: "02",
-    title: "Fixed scope & quote",
+    title: "Fixed scope & price",
     description:
-      "You get a written scope with deliverables, timeline, and a clear fixed or monthly price before any work starts.",
+      "Within 48 hours you get a written scope with exact deliverables, turnaround time, and price—no work starts until you approve.",
   },
   {
     step: "03",
     title: "Build or audit",
     description:
-      "One project lead coordinates vetted engineers, security specialists, or editors and reviews everything before you see it.",
+      "One project lead coordinates vetted engineers, security reviewers, or editors and checks every deliverable before it reaches you.",
   },
   {
     step: "04",
     title: "Handover & re-test",
     description:
-      "You receive the code, report, or clips with full ownership—and for security work, we re-test once fixes land.",
+      "Everything lands in your own repos and accounts—and for security work, we re-test every fix before sign-off.",
   },
 ];
 
@@ -151,35 +166,35 @@ export const whyUmavReasons = [
   {
     title: "Engineering plus audience reach",
     description:
-      "Running an active short-form media network keeps our team sharp on how real products get discovered and adopted.",
+      "We started in media distribution; running a 60M+-view clipping network keeps our engineering grounded in how products actually win users.",
   },
   {
-    title: "Plain language, clear scope",
+    title: "Plain language, clear turnaround",
     description:
-      "Reports, quotes, and weekly updates are written so a non-technical founder can follow every decision without guesswork.",
+      "Quotes, security findings, and weekly updates are written so a non-technical founder can follow every step without guesswork.",
   },
 ];
 
 export const homeFaqs: FaqItem[] = [
   {
-    question: "How much does a security review cost, and what do you need?",
+    question: "How fast is a security review, and what do you need from us?",
     answer:
-      "It depends on the size of your app. After a short intro call we send a fixed price before anything starts—we usually just need read access to your code, a test account, and written approval of the scope.",
+      "Most app security reviews wrap up in 3–5 business days. We send a fixed quote after a short call, and only need read access to your repository, a test account, and written approval of the test scope.",
+  },
+  {
+    question: "What happens if you find security issues—do we fix them or do you?",
+    answer:
+      "Either way works. You always get a prioritized report with exact reproduction steps and fix instructions. If you want us to patch them, we open reviewable pull requests in your repo and re-test every fix.",
   },
   {
     question: "Who actually does the engineering, security, and clipping work?",
     answer:
-      "Specialists from our vetted network chosen for each job: security engineers, full-stack developers, or video editors. One project lead manages the work and reviews everything before it reaches you.",
-  },
-  {
-    question: "How do dedicated teams and project delivery work?",
-    answer:
-      "Our engineers join your Slack, Linear or Jira, and GitHub to ship pull requests weekly—or take on a fixed-scope web app or internal tool end to end from Kathmandu, Nepal with regular video check-ins.",
+      "Specialists from our vetted network chosen for each job: security engineers, full-stack developers, or video editors. One project lead in Kathmandu manages delivery and reviews all work before it reaches you.",
   },
   {
     question: "How does short-form clipping and distribution usually run?",
     answer:
-      "Usually month to month. You send streams, podcasts, or long-form video; we agree on clip volume and platforms, edit vertical clips, and publish across your accounts or our regional distribution channels.",
+      "Usually month to month with weekly clip drops. You send streams, podcasts, or long-form video; we agree on clip count and platforms, edit vertical clips, and publish across your accounts or our regional distribution channels.",
   },
 ];
 

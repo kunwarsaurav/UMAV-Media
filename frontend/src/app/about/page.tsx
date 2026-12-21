@@ -51,16 +51,16 @@ export default function AboutPage() {
               </div>
               <div className="lg:col-span-7 space-y-4 text-ink-muted leading-relaxed max-w-[65ch]">
                 <p>
-                  Our primary work is software consulting, dedicated engineering
-                  teams, end-to-end project delivery, and security checks. Clients
-                  bring us in when they want clear technical judgment, reliable
-                  execution, and honest communication.
+                  UMAV Media started in short-form content distribution—building
+                  a network that has generated 60M+ views for creators and
+                  brands. Today our primary focus is engineering and security:
+                  building websites and web apps, embedding developers, and
+                  running 3–5 day security reviews with pull-request fixes.
                 </p>
                 <p>
-                  Alongside client engineering, we operate our media arm: turning
-                  long-form videos, streams, and podcasts into short-form clips
-                  and distributing them across a wide channel network. That work
-                  keeps us grounded in how audiences actually behave online.
+                  Based in Kathmandu, Nepal, we work with clients globally over
+                  video calls and shared repositories—and keeping our media arm
+                  active keeps our team sharp on how real products win users.
                 </p>
               </div>
             </div>

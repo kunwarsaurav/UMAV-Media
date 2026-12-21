@@ -8,22 +8,18 @@ import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { SecurityReportPreview } from "@/components/SecurityReportPreview";
-import { technologyServices, processSteps, siteTypesBuilt } from "@/data/siteContent";
+import {
+  technologyServices,
+  processSteps,
+  siteTypesBuilt,
+} from "@/data/siteContent";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Design, development, and security hardening for every kind of website and web app—company sites, SaaS products, storefronts, and portals.",
+    "Security reviews & fixes, fixed-scope website and web app builds, dedicated engineering teams, and architecture blueprints from UMAV Media.",
   alternates: { canonical: "/services" },
-};
-
-const serviceQueryKeys: Record<string, string> = {
-  consulting: "consulting",
-  outsourcing: "outsourcing",
-  projects: "project",
-  security: "security",
 };
 
 export default function ServicesPage() {
@@ -32,17 +28,17 @@ export default function ServicesPage() {
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        <Section surface="paper" className="pt-12 pb-14 md:pt-18 md:pb-20">
+        <Section surface="paper" className="pt-14 pb-16 md:pt-20 md:pb-24">
           <Container>
             <div className="max-w-3xl">
-              <Eyebrow>Technology services</Eyebrow>
+              <Eyebrow>Engineering &amp; security</Eyebrow>
               <Heading as="h1" size="display" className="mt-4">
-                Every kind of site, built secure and market-ready.
+                Clear services, defined turnaround, fixed scope upfront.
               </Heading>
               <p className="mt-5 max-w-[65ch] text-base sm:text-lg text-ink-muted leading-relaxed">
-                From company sites and custom storefronts to SaaS apps and
-                internal portals, we design, engineer, and lock down your
-                product against attackers before launch.
+                Whether you need a 3–5 day security check on a live app, a full
+                product build from scratch, or dedicated engineers in your repo,
+                every engagement starts with a written scope and a single lead.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button
@@ -51,9 +47,9 @@ export default function ServicesPage() {
                   size="lg"
                   icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                 >
-                  Talk to us
+                  Book a 15-min intro call
                 </Button>
-                <Button href="#consulting" variant="outline" size="lg">
+                <Button href="#security" variant="outline" size="lg">
                   Browse services
                 </Button>
               </div>
@@ -61,51 +57,49 @@ export default function ServicesPage() {
           </Container>
         </Section>
 
-        {/* Types of sites we build */}
-        <Section surface="paper" bordered>
+        {/* Types of sites we build — open editorial row */}
+        <Section surface="alt" bordered>
           <Container>
             <div className="max-w-2xl">
-              <Eyebrow>Built for any format</Eyebrow>
+              <Eyebrow>What we ship</Eyebrow>
               <Heading as="h2" size="section" className="mt-3">
-                What we design, secure, and ship
+                Products and sites we design, secure, and launch
               </Heading>
             </div>
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {siteTypesBuilt.map((item) => (
-                <Card key={item.type} surface="white" padding="md">
+                <div key={item.type} className="border-t border-border-strong pt-5">
                   <h3 className="font-heading text-base font-semibold text-ink">
                     {item.type}
                   </h3>
                   <p className="mt-2 text-sm text-ink-muted leading-relaxed">
                     {item.detail}
                   </p>
-                </Card>
+                </div>
               ))}
             </div>
           </Container>
         </Section>
 
-        {/* Detailed 4 Services */}
-        <Section surface="alt" bordered>
+        {/* Detailed 4 Services — single clean card each without nested boxes */}
+        <Section surface="paper" bordered>
           <Container>
             <div className="space-y-8">
               {technologyServices.map((service, index) => (
-                <Card
-                  key={service.id}
-                  surface="white"
-                  padding="lg"
-                  className="scroll-mt-24"
-                >
+                <Card key={service.id} surface="white" padding="lg">
                   <div
                     id={service.id}
                     className="grid grid-cols-1 gap-8 lg:grid-cols-12 scroll-mt-24"
                   >
                     <div className="lg:col-span-5">
-                      <div className="flex items-center gap-3">
-                        <span className="font-heading text-xs font-semibold text-brand">
+                      <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
+                        <span className="font-heading font-semibold text-brand">
                           0{index + 1}
                         </span>
-                        <Badge variant="brand">{service.engagement}</Badge>
+                        <span className="text-brand">{service.engagement}</span>
+                        <span className="text-ink-subtle">
+                          &middot; {service.turnaround}
+                        </span>
                       </div>
                       <Heading as="h2" size="section" className="mt-3">
                         {service.title}
@@ -115,19 +109,19 @@ export default function ServicesPage() {
                       </p>
                       <div className="mt-6">
                         <Button
-                          href={`/contact?service=${serviceQueryKeys[service.id] ?? "consulting"}`}
+                          href={`/contact?service=${service.serviceParam}`}
                           variant="outline"
                           size="sm"
                         >
-                          Ask about {service.title.toLowerCase()}
+                          {service.ctaLabel}
                         </Button>
                       </div>
                     </div>
 
-                    <div className="lg:col-span-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:pl-4">
-                      <div className="rounded-xl border border-border bg-paper p-5">
+                    <div className="lg:col-span-7 grid grid-cols-1 gap-8 border-t border-border pt-6 sm:grid-cols-2 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                      <div>
                         <h3 className="font-heading text-sm font-semibold text-ink">
-                          Scope &amp; examples
+                          What&apos;s covered
                         </h3>
                         <ul className="mt-3 space-y-2.5 text-sm text-ink-muted">
                           {service.details.map((detail) => (
@@ -142,21 +136,19 @@ export default function ServicesPage() {
                         </ul>
                       </div>
 
-                      <div className="rounded-xl border border-tint-strong bg-tint/50 p-5 flex flex-col justify-between">
-                        <div>
-                          <h3 className="font-heading text-sm font-semibold text-ink">
-                            What you receive
-                          </h3>
-                          <p className="mt-2.5 text-sm text-ink-muted leading-relaxed">
-                            {service.deliverables}
-                          </p>
-                        </div>
-                        <div className="mt-5 border-t border-tint-strong pt-3 text-xs text-ink-muted">
-                          Typical format:{" "}
+                      <div>
+                        <h3 className="font-heading text-sm font-semibold text-ink">
+                          What you receive
+                        </h3>
+                        <p className="mt-3 text-sm text-ink-muted leading-relaxed">
+                          {service.deliverables}
+                        </p>
+                        <p className="mt-4 text-xs text-ink-subtle">
+                          Turnaround:{" "}
                           <span className="font-semibold text-ink">
-                            {service.engagement}
+                            {service.turnaround}
                           </span>
-                        </div>
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -178,7 +170,8 @@ export default function ServicesPage() {
                 <p className="mt-4 text-ink-muted leading-relaxed">
                   Every security check finishes with a walkthrough call and a
                   written report structured around reproduction steps, impact, and
-                  exact remediation—plus a re-check after your team deploys fixes.
+                  exact code fixes—plus a verification re-test once patches are
+                  merged.
                 </p>
               </div>
               <div className="lg:col-span-7">
@@ -197,11 +190,11 @@ export default function ServicesPage() {
                 How projects run from day one
               </Heading>
             </div>
-            <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {processSteps.map((item) => (
                 <li
                   key={item.step}
-                  className="rounded-xl border border-border bg-surface p-6"
+                  className="border-t-2 border-brand/30 pt-5"
                 >
                   <span className="font-heading text-xs font-semibold text-brand">
                     {item.step}

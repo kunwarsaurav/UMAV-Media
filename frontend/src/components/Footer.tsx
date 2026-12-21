@@ -72,10 +72,18 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
               <li>
                 <Link
-                  href="/services#consulting"
+                  href="/services#security"
                   className="hover:text-ink transition-colors"
                 >
-                  Software consulting &amp; audits
+                  Security reviews &amp; fixes
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services#projects"
+                  className="hover:text-ink transition-colors"
+                >
+                  Website &amp; web app builds
                 </Link>
               </li>
               <li>
@@ -88,18 +96,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services#projects"
+                  href="/services#consulting"
                   className="hover:text-ink transition-colors"
                 >
-                  End-to-end project delivery
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services#security"
-                  className="hover:text-ink transition-colors"
-                >
-                  Security reviews &amp; fixes
+                  Architecture blueprints
                 </Link>
               </li>
               <li>
